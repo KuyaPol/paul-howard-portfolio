@@ -1,31 +1,34 @@
-# P—04 / SEREIN — proposal notes
+# P—04 / SEREIN — case study notes
 
-**Status:** Project proposal / planned. SEREIN is a proposed personal Windows 11 desktop AI assistant by Paul Howard Chavez, BSIT Student & Aspiring Software Developer. This repository does not contain a completed assistant, installer, public release, live AI conversation, microphone capture, screen capture, assistant memory store, or Windows automation implementation.
+**Status:** Active development. SEREIN is a local-first software engineering orchestrator by Paul Howard Chavez, BSIT Student & Aspiring Software Developer. The repository does not contain a released desktop application, installer, public download, audited live agent integration, or production-hardened system. Implemented foundations are validated locally; autonomous scheduling, crash recovery, live agent integration, local inference, remote access, and hardening remain under development or planned.
 
-## Published proposal
+## Published case study
 
-The authoritative document is `assets/docs/SEREIN_Full_Project_Proposal_Paul_Howard_Chavez.pdf`. It is copied into `public/assets/docs/` by `build.mjs` and published at `/paul-howard-portfolio/assets/docs/SEREIN_Full_Project_Proposal_Paul_Howard_Chavez.pdf`.
+The authoritative document is `assets/docs/SEREIN_Project_Case_Study.pdf`. It is copied into `public/assets/docs/` by `build.mjs` and published at `/paul-howard-portfolio/assets/docs/SEREIN_Project_Case_Study.pdf`.
+
+The prior proposal remains at `assets/docs/SEREIN_Full_Project_Proposal_Paul_Howard_Chavez.pdf`. The case study is the current public status document.
 
 The PDF must be supplied as a real, nonempty, readable file. It is not generated or replaced by this repository. The project entry, destination page, and PDF itself preserve the author attribution.
 
-## Stated design intent
+## Stated system summary
 
-- Natural voice conversations.
-- User-controlled screen awareness.
-- Local memory.
-- Permission-based desktop automation.
-- Local Windows functionality combined with cloud-assisted AI reasoning.
-- Privacy, reliability, and low resource usage as stated priorities.
+- Local-first orchestration core, task graphs, state persistence, and validation engines operate offline and locally.
+- Integration with hosted AI coding agents (Codex CLI or OpenCode CLI) requires an active internet connection.
+- Fully autonomous offline reasoning via local Ollama and Qwen3 inference models is a planned milestone.
+- Implemented foundations include SQLite WAL state, workspace boundary validation, dependency-aware task lifecycle, subprocess supervision via Windows Job Objects, simulated Codex and OpenCode CLI adapters, scoped authorization and emergency stop, rollback checkpoints, and SHA-256 artifact integrity verification.
+- Security posture is deny-by-default, with scoped human approval and a prohibition on credential access.
+- Windows Job Objects manage process-tree lifetimes, not OS-level filesystem sandboxing.
 
-These are proposal goals, not implemented or measured results.
+## Verification data
 
-## Planned technologies
-
-Python, PySide6, Windows 11, SQLite, Windows UI Automation, Windows Graphics Capture, Cloud AI APIs, and voice recognition/synthesis are named as planned technologies. Their presence in the proposal does not mean that any library, API, or Windows capability has been integrated.
+- 342 discovered tests, 341 passing, 1 skipped due to a Windows filesystem condition.
+- 74 tests in the orchestration suite.
+- Verified development build: Python 3.15.2 on Windows.
+- Test counts are agent-reported development results and are not a live production audit.
 
 ## Destination boundaries
 
-- `projects/serein.html` is a static proposal overview with planned capabilities, an architecture schematic, development status, a PDF download, and a Back to Project Network control.
-- The Work card and Project Network node use cyan dashed planned styling and explicit `PROJECT PROPOSAL` / `PLANNED` labels.
-- The architecture flow is a selectable schematic labelled `PLANNED / NOT IMPLEMENTED`; it is not a functioning assistant interaction.
+- `projects/serein.html` is a static case study overview with architecture layers, development status, security posture, roadmap, verification data, a PDF download, and a Back to Project Network control.
+- The Work card and Project Network node use explicit `ACTIVE DEVELOPMENT / CASE STUDY` labels and disclose planned milestones.
+- The architecture flow is a selectable schematic labelled with implementation status; it is not a functioning assistant interaction.
 - No fake screenshot, completed software demonstration, installer, or public release is presented.

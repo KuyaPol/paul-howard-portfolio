@@ -1270,6 +1270,28 @@ html.has-scenes.has-webgl .profile-static {
 .site-guide-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-guide-legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.site-guide-legal a {
+  color: var(--muted);
+  font: 500 var(--type-label)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-guide-legal a:hover,
+.site-guide-legal a:focus-visible {
+  color: var(--lime);
 }
 
 .site-guide-label {

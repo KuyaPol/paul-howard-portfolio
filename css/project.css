@@ -256,6 +256,21 @@ html.js.is-project-ready .project-shell {
   text-transform: uppercase;
 }
 
+.project-footer__legal {
+  margin-top: 8px;
+  color: var(--muted);
+  font: 500 var(--type-small)/1.5 var(--font-body);
+}
+
+.project-footer__legal a {
+  color: var(--text);
+}
+
+.project-footer__legal a:hover,
+.project-footer__legal a:focus-visible {
+  color: var(--lime);
+}
+
 .project-kicker {
   margin: 0 0 22px;
   color: var(--accent);

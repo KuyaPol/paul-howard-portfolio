@@ -17,6 +17,8 @@ for (const entry of [
   'index.html',
   'about',
   'beyond-the-portfolio',
+  'privacy',
+  'terms',
   'projects',
   'css',
   'fonts',
