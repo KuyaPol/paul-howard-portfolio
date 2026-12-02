@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const REPLAY_LABEL = "Replay Site Tour";
-  const COMPACT_REPLAY_LABEL = "Site Tour / Replay Tour";
+  const REPLAY_LABEL = "Start site tour";
+  const COMPACT_REPLAY_LABEL = "Start site tour";
   const SAFETY_PX = 12;
 
   const api = {

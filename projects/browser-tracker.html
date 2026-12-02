@@ -6,15 +6,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Verified source-backed documentation for the Browser Tracker local activity extension and dashboard bridge.">
-  <title>Browser Tracker — Project Deep Dive | Paul Howard</title>
+  <title>Browser Tracker — Project Deep Dive | Paul Howard Chavez</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../js/site-reload.js?v=1"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+
+
+
   <link rel="stylesheet" href="../css/typography.css?v=13">
   <link rel="stylesheet" href="../css/project.css?v=16">
   <script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../fonts/plex.css">
 </head>
 <body class="project-browser" data-project="browser">
   <a class="skip-link" href="#project-main">Skip to documentation</a>
@@ -72,6 +73,11 @@
         </div>
       </section>
 
+      <section class="project-section" id="demo"><h2>What changes when sharing is on?</h2>
+<p>My design requirement was to keep tracking useful with sharing off. The popup reads local totals. The dashboard checks permission before requesting a snapshot and clears the display when sharing stops. Development was AI-assisted.</p>
+<p>This silent 20-second recording pairs the original dashboard with the popup. A simulated extension connection supplies dummy data. Turning sharing on reveals three tabs, active time and example.org.</p>
+<a class="button" href="https://github.com/KuyaPol/paul-howard-portfolio/tree/80e2294/extension">View source</a>
+<video controls playsinline preload="none" poster="../assets/tracker.jpg" style="display:block;width:100%;margin-top:1rem" aria-label="Sharing off and on with sample data" src="../assets/tracker.webm"></video></section>
       <section class="project-section" id="project-overview" aria-labelledby="overview-title">
         <div class="section-grid">
           <aside class="section-aside">
@@ -259,7 +265,7 @@
               <li><span>ONBOARDING</span><code>js/tracker-tutorial.js</code></li>
               <li><span>NOTES</span><code>extension/README.md</code>, <code>DESIGN.md</code>, <code>HANDOFF.md</code></li>
             </ul>
-            <p><strong>Screenshots and demonstrations:</strong> no extension screenshot, recording, or public demo was found. The repository contains the extension source, local dashboard source, and a handoff note that screenshot capture was unavailable. The panel in the hero is a labelled source-derived flow, not an interface capture. No product image has been invented for this deep dive.</p>
+            <p><a href="#demo">Watch the interface recording</a></p>
             <p><a class="text-link" href="../docs/browser-tracker.md">Read the compact source notes ↗</a></p>
           </div>
         </div>

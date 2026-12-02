@@ -6,15 +6,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Public case study for SEREIN, a local-first software engineering orchestrator under active development. Architecture, validation, security boundaries, and roadmap disclosures.">
-  <title>SEREIN — Case Study | Paul Howard</title>
+  <title>SEREIN — Case Study | Paul Howard Chavez</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../js/site-reload.js?v=1"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+
+
+
   <link rel="stylesheet" href="../css/typography.css?v=13">
   <link rel="stylesheet" href="../css/project.css?v=16">
   <script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../fonts/plex.css">
 </head>
 <body class="project-serein" data-project="serein">
   <a class="skip-link" href="#project-main">Skip to case study documentation</a>
@@ -77,6 +78,10 @@
         </div>
       </section>
 
+      <section class="project-section" id="repair"><h2>Why did a finished task still say “running”?</h2>
+<p>A simulated run reached 100%, but the review pane still showed the control state as running and kept the start message. The task and the control had separate states. The repair maps completed runs to “control finished” in both views and replaces the stale message. Stored state stays unchanged.</p>
+<p>My role was project direction and review. Agents assisted with implementation and produced the test logs. The November 30, 2026 report records five new regression tests and a successful 416-test run. The 341 passes and one skip below describe an earlier milestone.</p>
+<a href="../assets/docs/serein-results.txt">Read the dated test report excerpt</a></section>
       <section class="project-section" id="project-overview" aria-labelledby="overview-title">
         <div class="section-grid">
           <aside class="section-aside">
@@ -258,7 +263,7 @@
                 <p>Agent-reported development test results compiled from automated regression logs.</p>
               </article>
               <article class="fact-card">
-                <p class="fact-card__label">PASSING TESTS</p>
+                <p class="fact-card__label">EARLIER RUN · PASSING TESTS</p>
                 <h3>341</h3>
                 <p>One test skipped due to a Windows filesystem condition.</p>
               </article>

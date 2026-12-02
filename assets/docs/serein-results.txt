@@ -1,0 +1,9 @@
+S5C_B0_SECURITY_READINESS_REPORT.md | 2026-11-30 | Agent-generated log excerpt
+
+-> baseline: Ran 28 tests in 16.931s, OK
+-> final:    Ran 33 tests in 18.341s, OK
+-> initial concurrent run: Ran 41 tests in 86.547s, FAILED (failures=1)
+   Isolated retry -> Ran 1 test in 0.734s, OK.
+-> final security subset: Ran 74 tests in 44.384s, OK
+-> final full regression: Ran 416 tests in 127.206s, OK
+   terminal_status_label="Synthetic run completed | control finished | progress 100%. No live process is supervised."

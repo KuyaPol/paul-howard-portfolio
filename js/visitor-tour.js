@@ -4,7 +4,7 @@
   const STORAGE_KEY = "ph:visitor-tour:v1";
   const VERSION = 1;
   const STATUSES = ["skipped", "in_progress", "completed"];
-  const WELCOME_DELAY = 1200;
+
 
   const STEPS = [
     {
@@ -52,7 +52,7 @@
     {
       label: "COMPLETION",
       title: "You’re oriented",
-      copy: "That’s the full route. Replay Site Tour stays in the footer Site Guide—or the Site menu on smaller screens—whenever you want it again.",
+      copy: "That’s the full route. Start site tour stays in the footer Site Guide—or the Site menu on smaller screens—whenever you want it again.",
       scene: null,
       target: () => document.querySelector("[data-tour-replay]") || document.querySelector(".scene-progress")
     }
@@ -312,24 +312,6 @@
     returnFocus = null;
   };
 
-  const maybeWelcome = () => {
-    if (readPreference()) return;
-    if (new URLSearchParams(window.location.search).get("from") === "network") return;
-    const hash = window.location.hash.replace("#", "");
-    if (hash && hash !== "scene-hero") return;
-
-    welcomeTimer = window.setTimeout(() => {
-      if (readPreference()) return;
-      const hero = document.getElementById("scene-hero");
-      if (!hero?.classList.contains("is-active")) return;
-      if (document.querySelector("dialog[open]")) return;
-      if (document.visibilityState !== "visible") return;
-      welcome.hidden = false;
-      const yes = welcome.querySelector("[data-tour-yes]");
-      if (visible(yes)) yes.focus({ preventScroll: true });
-    }, WELCOME_DELAY);
-  };
-
   welcome.querySelectorAll("[data-tour-no]").forEach((button) => {
     button.addEventListener("click", () => {
       writePreference("skipped", 0);
@@ -414,9 +396,4 @@
     if (!overlay.hidden) emitTour(false);
   });
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", maybeWelcome, { once: true });
-  } else {
-    maybeWelcome();
-  }
 })();
