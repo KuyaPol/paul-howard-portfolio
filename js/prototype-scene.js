@@ -710,6 +710,17 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
 
     const focusPoint = new THREE.Vector3();
     const focusColor = new THREE.Color(0xf4fdff);
+    // Project existing instances; never add or move rendering geometry.
+    const projectPoint = new THREE.Vector3();
+    heroState.projectOrbs = () => [13, 26, 39, 52].map((index) => {
+      projectPoint.fromArray(nodePositions, index * 3)
+        .applyMatrix4(sphere.matrixWorld).project(camera);
+      return {
+        x: (projectPoint.x * 0.5 + 0.5) * window.innerWidth,
+        y: (-projectPoint.y * 0.5 + 0.5) * window.innerHeight,
+        visible: projectPoint.z > -1 && projectPoint.z < 1
+      };
+    });
     heroState.updateFocus = (clientX, clientY) => {
       sphere.updateWorldMatrix(true, false);
       let best = -1;
@@ -2058,6 +2069,11 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     lastRender = time;
     update(dt, time / 1000);
     renderer.render(scene, camera);
+    if (currentGroup === groups.hero && !overlayActive) {
+      window.dispatchEvent(new CustomEvent("prototype:hero-orbs", {
+        detail: groups.hero.userData.hero.projectOrbs()
+      }));
+    }
 
     stats.frames += 1;
     stats.calls = renderer.info.render.calls;

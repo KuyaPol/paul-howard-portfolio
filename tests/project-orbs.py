@@ -1,0 +1,101 @@
+"""Run with Python + Playwright already installed. No install/build required."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from pathlib import Path
+import os
+import time
+from playwright.sync_api import sync_playwright
+
+os.chdir(Path(__file__).resolve().parents[1])
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}"
+projects = ["browser", "voice", "experiments", "serein"]
+errors = []
+checks = 0
+
+def check(value, label):
+    global checks
+    assert value, label
+    checks += 1
+
+def home(page):
+    page.goto(base)
+    page.wait_for_load_state("networkidle")
+    page.wait_for_selector(".project-orb")
+    page.wait_for_timeout(800)
+
+def center(link):
+    box = link.bounding_box()
+    return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+
+def follow(page, key, seconds):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end and "/projects/" not in page.url:
+        page.mouse.move(*center(page.locator(f'[data-project="{key}"]')))
+        page.wait_for_timeout(40)
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True, args=["--enable-unsafe-swiftshader"])
+    for mobile, reduced in [(False, False), (False, True), (True, False)]:
+        if os.environ.get("ORBS_MOBILE_ONLY") and not mobile:
+            continue
+        context = browser.new_context(
+            viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 900},
+            has_touch=mobile, is_mobile=mobile,
+            reduced_motion="reduce" if reduced else "no-preference")
+        context.add_init_script('localStorage.setItem("ph:visitor-tour:v1", JSON.stringify({version:1,status:"skipped",step:0}))')
+        page = context.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        for key in projects:
+            home(page)
+            link = page.locator(f'[data-project="{key}"]')
+            target = link.get_attribute("href")
+            if mobile:
+                page.touchscreen.tap(*center(link))
+                page.wait_for_timeout(200)
+                check(page.locator(".orb-preview").get_attribute("aria-hidden") == "false", f"{key} tap preview")
+                page.wait_for_timeout(3100)
+                check("/projects/" not in page.url, f"{key} no mobile dwell")
+                page.touchscreen.tap(10, 10)
+                check(page.locator(".orb-preview").get_attribute("aria-hidden") == "true", f"{key} outside cancellation")
+                page.touchscreen.tap(*center(link))
+                page.touchscreen.tap(*center(link))
+            else:
+                follow(page, key, .35)
+                check(page.locator(".orb-preview").get_attribute("aria-hidden") == "false", f"{key} hover")
+                check(page.locator(".orb-preview img").evaluate("(e)=>e.complete && e.naturalWidth>0"), f"{key} screenshot")
+                box = page.locator(".orb-preview").bounding_box()
+                check(box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= 1440, f"{key} viewport")
+                page.mouse.move(5, 5)
+                page.wait_for_timeout(3100)
+                check("/projects/" not in page.url, f"{key} leave cancellation: {page.url}")
+                link.focus()
+                page.wait_for_timeout(3100)
+                check("/projects/" not in page.url, f"{key} keyboard no auto-open")
+                check(page.locator(".orb-preview").get_attribute("data-mode") == "keyboard", f"{key} keyboard preview")
+                page.keyboard.press("Escape")
+                check(page.locator(".orb-preview").get_attribute("aria-hidden") == "true", f"{key} Escape")
+                page.keyboard.press("Enter")
+            page.wait_for_url(target)
+            check(page.url == target, f"{key} navigation")
+            if not mobile:
+                home(page)
+                follow(page, key, 3.5)
+                page.wait_for_url(target)
+                check(page.url == target, f"{key} dwell navigation")
+                home(page)
+                page.mouse.click(*center(page.locator(f'[data-project="{key}"]')))
+                page.wait_for_url(target)
+                check(page.url == target, f"{key} immediate click")
+        print("PASS", "mobile" if mobile else "reduced-motion" if reduced else "WebGL", "all four projects")
+        context.close()
+    browser.close()
+server.shutdown()
+check(not errors, f"Browser errors: {errors}")
+print(f"PASS {checks} assertions; no browser exceptions")

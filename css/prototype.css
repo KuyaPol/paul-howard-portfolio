@@ -403,6 +403,32 @@ summary {
 .has-webgl .scene-fallback { opacity: 0.38; }
 .no-webgl .scene-canvas { display: none; }
 
+.project-orbs { position: fixed; inset: 0; z-index: 8; pointer-events: none; }
+.project-orbs[hidden], .project-orb[hidden] { display: none; }
+.project-orb {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+}
+.project-orb:focus-visible { outline: 2px solid #c7f36b; outline-offset: 2px; }
+.orb-preview {
+  position: fixed; z-index: 45; width: min(320px, calc(100vw - 24px));
+  padding: 14px; box-sizing: border-box; pointer-events: none;
+  background: #101715; border: 1px solid #43534b; color: #eef4ed;
+  opacity: 0; transform: scale(.94); transform-origin: top left;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.orb-preview.is-visible { opacity: 1; }
+.orb-preview.is-dwelling { transform: scale(1); transition: opacity 160ms ease-out, transform 3s linear; }
+.orb-preview img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.orb-preview strong { font-size: 18px; }
+.orb-preview p { font-size: 12px; line-height: 1.5; margin: 7px 0 0; }
+.orb-preview .orb-preview__caption { font-size: 10px; letter-spacing: .08em; margin-bottom: 10px; color: #b7c5bc; }
+.orb-preview__hint { color: #c7f36b; }
+.orb-preview[data-mode="keyboard"], .orb-preview[data-mode="touch"] { transform: none; transition: opacity 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .orb-preview, .orb-preview.is-dwelling { transform: none; transition: opacity 100ms linear; }
+}
+
 .scene-fallback [data-fallback="hero"] {
   background:
     radial-gradient(circle at 75% 54%, rgba(98, 226, 255, 0.12), transparent 32%),

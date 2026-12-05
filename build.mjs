@@ -28,6 +28,7 @@ for (const entry of [
   'js/nav.js',
   'js/prototype.js',
   'js/prototype-scene.js',
+  'js/project-orbs.js',
   'js/visitor-tour.js',
   'js/site-fade.js',
   'js/site-reload.js',
