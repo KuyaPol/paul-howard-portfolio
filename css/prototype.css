@@ -408,8 +408,34 @@ summary {
 .project-orb {
   position: absolute; width: 44px; height: 44px; border-radius: 50%;
   transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+  background: transparent; border: 0; padding: 0;
 }
-.project-orb:focus-visible { outline: 2px solid #c7f36b; outline-offset: 2px; }
+.project-orb::before {
+  content: "";
+  position: absolute; inset: 10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(199, 243, 107, 0.78);
+  box-shadow: 0 0 0 3px rgba(199, 243, 107, 0.08);
+  opacity: .88;
+  transform: scale(1);
+  transition: transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  animation: project-orb-pulse 2.8s ease-in-out infinite;
+}
+.project-orb:hover::before,
+.project-orb:focus-visible::before,
+.project-orb.is-active::before {
+  inset: 9px;
+  border-color: rgba(199, 243, 107, 0.98);
+  opacity: 1;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(199, 243, 107, 0.12), 0 0 14px rgba(199, 243, 107, 0.2);
+  animation: none;
+}
+.project-orb:focus-visible { outline: 2px solid #c7f36b; outline-offset: 3px; }
+@keyframes project-orb-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(199, 243, 107, 0.08); opacity: .72; transform: scale(1); }
+  50% { box-shadow: 0 0 0 7px rgba(199, 243, 107, 0); opacity: 1; transform: scale(1.08); }
+}
 .orb-preview {
   position: fixed; z-index: 45; width: min(320px, calc(100vw - 24px));
   padding: 14px; box-sizing: border-box; pointer-events: none;
@@ -427,6 +453,7 @@ summary {
 .orb-preview[data-mode="keyboard"], .orb-preview[data-mode="touch"] { transform: none; transition: opacity 160ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .orb-preview, .orb-preview.is-dwelling { transform: none; transition: opacity 100ms linear; }
+  .project-orb::before { animation: none; }
 }
 
 .scene-fallback [data-fallback="hero"] {
