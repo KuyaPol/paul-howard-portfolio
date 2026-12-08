@@ -40,7 +40,6 @@ async function init() {
 
   function dismiss() {
     clearTimeout(timer);
-    active?.classList.remove("is-active");
     active?.removeAttribute("aria-describedby");
     active = null;
     mode = "";
@@ -75,7 +74,6 @@ async function init() {
     dismiss();
     active = link;
     mode = nextMode;
-    link.classList.add("is-active");
     link.setAttribute("aria-describedby", preview.id);
     const image = preview.querySelector("img");
     image.src = new URL(`../assets/projects/${link.dataset.project}-page.jpg`, import.meta.url);
