@@ -13,7 +13,7 @@
 
 
   <link rel="stylesheet" href="css/typography.css?v=13">
-  <link rel="stylesheet" href="css/prototype.css?v=23">
+  <link rel="stylesheet" href="css/prototype.css?v=24">
   <link rel="stylesheet" href="css/site-fade.css?v=1">
   <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="fonts/plex.css">
@@ -67,6 +67,16 @@
 
   <main class="scene-stage" id="main-content">
     <section class="scene scene-hero" id="scene-hero" data-scene data-visual="hero" aria-labelledby="hero-title">
+      <div class="signal-sphere" data-signal-sphere>
+        <canvas class="signal-sphere__canvas" id="signal-sphere-canvas" aria-hidden="true"></canvas>
+        <div class="signal-sphere__card" id="signal-sphere-card" aria-live="polite" aria-hidden="true">
+          <p class="signal-sphere__tag"></p>
+          <strong class="signal-sphere__name"></strong>
+          <p class="signal-sphere__desc"></p>
+          <p class="signal-sphere__stack"></p>
+          <p class="signal-sphere__open">Click to open <span aria-hidden="true">→</span></p>
+        </div>
+      </div>
       <div class="scene__inner">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> INDEPENDENT DIGITAL PRACTICE / PH—001</p>
@@ -341,9 +351,9 @@
   </dialog>
 
   <script src="js/nav.js?v=2"></script>
-  <script src="js/prototype.js?v=4"></script>
+  <script src="js/prototype.js?v=5"></script>
   <script src="js/visitor-tour.js?v=3"></script>
   <script src="js/site-fade.js?v=2"></script>
-  <script type="module" src="js/project-orbs.js"></script>
+  <script type="module" src="js/signal-sphere.js?v=1"></script>
 </body>
 </html>

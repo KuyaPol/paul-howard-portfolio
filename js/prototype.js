@@ -672,9 +672,13 @@
       return;
     }
 
-    import("./prototype-scene.js")
+    import("./prototype-scene.js?v=5")
       .then(({ createSceneBackground }) => {
-        background = createSceneBackground({ canvas, reducedMotion: false });
+        background = createSceneBackground({
+          canvas,
+          reducedMotion: false,
+          heroVisual: !document.querySelector("[data-signal-sphere]")
+        });
         document.documentElement.classList.add(background ? "has-webgl" : "no-webgl");
         if (window.__prototypeNetworkRestore) {
           emit("prototype:network-restore", window.__prototypeNetworkRestore);

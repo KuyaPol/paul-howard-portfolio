@@ -48,7 +48,7 @@ const pickTier = () => {
   return QUALITY.high;
 };
 
-export function createSceneBackground({ canvas, reducedMotion = false }) {
+export function createSceneBackground({ canvas, reducedMotion = false, heroVisual = true }) {
   const quality = { ...pickTier() };
   if (!quality.webgl && quality.tier === "mobile") return null;
 
@@ -495,6 +495,12 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
 
   const buildHero = () => {
     const group = createGroup("hero");
+    if (!heroVisual) {
+      group.userData.float = 0;
+      group.userData.spin = 0;
+      group.userData.radius = 0;
+      return group;
+    }
     const sphere = new THREE.Group();
     const radius = 5.15;
     group.add(sphere);
@@ -2069,7 +2075,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     lastRender = time;
     update(dt, time / 1000);
     renderer.render(scene, camera);
-    if (currentGroup === groups.hero && !overlayActive) {
+    if (currentGroup === groups.hero && !overlayActive && groups.hero.userData.hero?.projectOrbs) {
       window.dispatchEvent(new CustomEvent("prototype:hero-orbs", {
         detail: groups.hero.userData.hero.projectOrbs()
       }));
