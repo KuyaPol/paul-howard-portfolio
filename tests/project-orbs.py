@@ -32,6 +32,9 @@ def home(page):
 
 def center(link):
     box = link.bounding_box()
+    if box is None:
+        link.wait_for(state="visible", timeout=5000)
+        box = link.bounding_box()
     return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
 
 def follow(page, key, seconds):
@@ -63,17 +66,17 @@ def spin_follow(page, key, seconds):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=["--enable-unsafe-swiftshader"])
-    for mobile, reduced in [(False, False), (False, True), (True, False)]:
+    for mobile, reduced, tablet in [(False, False, False), (False, True, False), (True, False, False), (False, False, True)]:
         if os.environ.get("ORBS_MOBILE_ONLY") and not mobile:
             continue
         context = browser.new_context(
-            viewport={"width": 390 if mobile else 1440, "height": 844 if mobile else 900},
+            viewport={"width": 390 if mobile else 768 if tablet else 1440, "height": 844 if mobile else 1024 if tablet else 900},
             has_touch=mobile, is_mobile=mobile,
             reduced_motion="reduce" if reduced else "no-preference")
         context.add_init_script('localStorage.setItem("ph:visitor-tour:v1", JSON.stringify({version:1,status:"skipped",step:0}))')
         page = context.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
-        if not mobile and not reduced:
+        if not mobile and not reduced and not tablet:
             home(page)
             check(page.evaluate("() => window.__prototypeSceneStats.hero.blipCount") >= 60, "radar blips built")
             check(page.evaluate("() => window.__prototypeSceneStats.hero.projectNodeCount") == 4, "four project nodes")
@@ -110,8 +113,17 @@ with sync_playwright() as p:
                 follow(page, key, .35)
                 check(page.locator(".orb-preview").get_attribute("aria-hidden") == "false", f"{key} hover")
                 check(page.locator(".orb-preview img").evaluate("(e)=>e.complete && e.naturalWidth>0"), f"{key} screenshot")
+                accent = {"serein": "rgb(34, 211, 238)", "experiments": "rgb(167, 139, 250)", "browser": "rgb(56, 189, 248)", "voice": "rgb(196, 242, 90)"}[key]
+                check(page.locator(".orb-preview").evaluate("e=>getComputedStyle(e).borderTopColor") == accent, f"{key} preview accent")
                 box = page.locator(".orb-preview").bounding_box()
                 check(box["x"] >= 0 and box["y"] >= 0 and box["x"] + box["width"] <= 1440, f"{key} viewport")
+                follow(page, key, .25)
+                intro_box = page.locator(".orb-preview").bounding_box()
+                progress = page.locator(".orb-preview__progress i").evaluate("e=>getComputedStyle(e).transform")
+                follow(page, key, .75)
+                settled_box = page.locator(".orb-preview").bounding_box()
+                check(abs(intro_box["width"] - settled_box["width"]) < 0.5 and abs(intro_box["height"] - settled_box["height"]) < 0.5, f"{key} stable preview dimensions")
+                check(progress != page.locator(".orb-preview__progress i").evaluate("e=>getComputedStyle(e).transform"), f"{key} independent progress animation")
                 page.mouse.move(5, 5)
                 page.wait_for_timeout(3100)
                 check("/projects/" not in page.url, f"{key} leave cancellation: {page.url}")
@@ -133,7 +145,7 @@ with sync_playwright() as p:
                 page.mouse.click(*center(page.locator(f'[data-project="{key}"]')))
                 page.wait_for_url(target)
                 check(page.url == target, f"{key} immediate click")
-        print("PASS", "mobile" if mobile else "reduced-motion" if reduced else "WebGL", "all four projects")
+        print("PASS", "mobile" if mobile else "tablet" if tablet else "reduced-motion" if reduced else "WebGL", "all four projects")
         context.close()
     browser.close()
 server.shutdown()

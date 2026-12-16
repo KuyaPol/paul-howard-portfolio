@@ -13,6 +13,7 @@ async function init() {
     experiments: "Three.js · JavaScript · Canvas",
     serein: "Python · SQLite · Local-first"
   };
+  const accents = { serein: "#22D3EE", experiments: "#A78BFA", browser: "#38BDF8", voice: "#C4F25A" };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const layer = document.createElement("nav");
   layer.className = "project-orbs";
@@ -21,7 +22,7 @@ async function init() {
   preview.className = "orb-preview";
   preview.id = "orb-preview";
   preview.setAttribute("aria-hidden", "true");
-  preview.innerHTML = '<img alt=""><p class="orb-preview__caption">PROJECT PAGE CAPTURE</p><strong></strong><p class="orb-preview__tech"></p><p class="orb-preview__status"></p><p class="orb-preview__hint"></p>';
+  preview.innerHTML = '<img alt=""><p class="orb-preview__caption">PROJECT PAGE CAPTURE</p><strong></strong><p class="orb-preview__tech"></p><p class="orb-preview__status"></p><p class="orb-preview__hint"></p><span class="orb-preview__progress" aria-hidden="true"><i></i></span>';
   document.body.append(layer, preview);
   let active = null, mode = "", timer = 0, navigating = false, activating = false, overlay = false;
   let pointer = null, down = null, cancelled = false;
@@ -40,7 +41,7 @@ async function init() {
 
   function notify(isActive) {
     window.dispatchEvent(new CustomEvent("prototype:hero-project-hover", {
-      detail: { active: isActive, project: isActive ? active?.dataset.project || null : null }
+      detail: { active: isActive, project: isActive ? active?.dataset.project || null : null, accent: isActive ? accents[active?.dataset.project] : null }
     }));
   }
   function dismiss() {
@@ -50,6 +51,7 @@ async function init() {
     active = null;
     mode = "";
     preview.classList.remove("is-visible", "is-dwelling");
+    preview.style.removeProperty("--project-accent");
     preview.setAttribute("aria-hidden", "true");
     if (wasActive) notify(false);
   }
@@ -81,6 +83,8 @@ async function init() {
     dismiss();
     active = link;
     mode = nextMode;
+    preview.style.setProperty("--project-accent", accents[link.dataset.project]);
+    link.style.setProperty("--project-accent", accents[link.dataset.project]);
     link.setAttribute("aria-describedby", preview.id);
     notify(true);
     const image = preview.querySelector("img");
@@ -93,12 +97,13 @@ async function init() {
       ? "Hold for 3 seconds to open · Move away or Esc to cancel"
       : nextMode === "touch" ? "Tap this orb again to open · Tap outside to dismiss" : "Press Enter to open · Esc to dismiss";
     preview.setAttribute("aria-hidden", "false");
+    // Establish the hidden opacity before the entrance transition begins.
+    void preview.offsetWidth;
     preview.classList.add("is-visible");
     preview.dataset.mode = nextMode;
     place(x, y);
     if (nextMode === "hover") {
-      // Restart growth and dwell only when the assigned orb changes.
-      void preview.offsetWidth;
+      // The visual entrance is brief; the navigation timer runs independently.
       preview.classList.add("is-dwelling");
       timer = setTimeout(() => {
         if (active === link && mode === "hover" && pointer && hit(pointer.x, pointer.y) === link) open(link);

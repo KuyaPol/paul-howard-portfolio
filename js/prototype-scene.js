@@ -609,6 +609,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
       focusTarget: 0,
       hoverEase: 0,
       hoverTarget: 0,
+      hoveredProject: null,
       projectNodeCount: PROJECT_NODE_INDICES.length
     };
     group.userData.hero = heroState;
@@ -760,6 +761,32 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     blips.frustumCulled = false;
     sphere.add(blips);
     heroState.blipCount = nodeCount;
+    const projectPalette = new THREE.Color();
+    heroState.setProjectAccent = (project, accent) => {
+      const projectIndex = ["browser", "voice", "experiments", "serein"].indexOf(project);
+      const nodeIndex = projectIndex < 0 ? -1 : PROJECT_NODE_INDICES[projectIndex];
+      if (heroState.hoveredProject >= 0) {
+        const previous = PROJECT_NODE_INDICES[heroState.hoveredProject];
+        projectPalette.copy(lime);
+        [nodeColors, haloColors, blipColors].forEach((colors) => {
+          colors[previous * 3] = projectPalette.r;
+          colors[previous * 3 + 1] = projectPalette.g;
+          colors[previous * 3 + 2] = projectPalette.b;
+        });
+      }
+      heroState.hoveredProject = nodeIndex < 0 ? -1 : projectIndex;
+      if (nodeIndex >= 0 && accent) {
+        projectPalette.set(accent);
+        [nodeColors, haloColors, blipColors].forEach((colors) => {
+          colors[nodeIndex * 3] = projectPalette.r;
+          colors[nodeIndex * 3 + 1] = projectPalette.g;
+          colors[nodeIndex * 3 + 2] = projectPalette.b;
+        });
+      }
+      nodeMesh.instanceColor.needsUpdate = true;
+      haloGeometry.attributes.aColor.needsUpdate = true;
+      blipGeometry.attributes.aColor.needsUpdate = true;
+    };
 
     const pulseCount = quality.detail > 0.7 ? 14 : quality.detail > 0.5 ? 10 : 7;
     const pulsePositions = new Float32Array(pulseCount * 3);
@@ -872,7 +899,15 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     heroState.applyColors = (time) => {
       for (let i = 0; i < nodeCount; i += 1) {
         if (i === heroState.focusIndex) {
-          nodeMesh.setColorAt(i, focusColor);
+          const projectIndex = heroState.hoveredProject;
+          if (projectIndex >= 0 && PROJECT_NODE_INDICES[projectIndex] === i) {
+            depthColor
+              .setRGB(nodeColors[i * 3], nodeColors[i * 3 + 1], nodeColors[i * 3 + 2])
+              .multiplyScalar(1.6);
+            nodeMesh.setColorAt(i, depthColor);
+          } else {
+            nodeMesh.setColorAt(i, focusColor);
+          }
           continue;
         }
         depthPoint
@@ -2316,6 +2351,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     const state = groups.hero?.userData.hero;
     if (!state) return;
     state.hoverTarget = event.detail?.active ? 1 : 0;
+    state.setProjectAccent?.(event.detail?.active ? event.detail.project : null, event.detail?.active ? event.detail.accent : null);
     markActivity();
     start();
   };
