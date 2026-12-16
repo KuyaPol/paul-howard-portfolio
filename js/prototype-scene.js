@@ -3,6 +3,8 @@ import * as THREE from "./vendor/three.module.js";
 const LIME = 0xc7f36b;
 const VIOLET = 0x9a82ff;
 const NETWORK_CYAN = 0x62e2ff;
+/* Signal Sphere hero connections/glow: RGB(120, 190, 205), scoped to hero only. */
+const HERO_NETWORK_CYAN = 0x78becd;
 const WHITE = 0xf1f5f2;
 const BACKGROUND = 0x090b0e;
 const FADE_MS = 720;
@@ -48,7 +50,7 @@ const pickTier = () => {
   return QUALITY.high;
 };
 
-export function createSceneBackground({ canvas, reducedMotion = false, heroVisual = true }) {
+export function createSceneBackground({ canvas, reducedMotion = false }) {
   const quality = { ...pickTier() };
   if (!quality.webgl && quality.tier === "mobile") return null;
 
@@ -278,10 +280,12 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
         uniform float uSizeScale;
         varying vec3 vColor;
         varying vec3 vLocal;
+        varying float vDepth;
         void main() {
           vColor = aColor;
           vLocal = position;
           vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+          vDepth = -viewPosition.z;
           gl_PointSize = aSize * uSizeScale * uPixelRatio * (210.0 / max(1.0, -viewPosition.z));
           gl_Position = projectionMatrix * viewPosition;
         }
@@ -292,6 +296,7 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
         uniform float uFocusStrength;
         varying vec3 vColor;
         varying vec3 vLocal;
+        varying float vDepth;
         void main() {
           float radius = length(gl_PointCoord - vec2(0.5)) * 2.0;
           if (radius > 1.0) discard;
@@ -299,8 +304,9 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
           float halo = pow(1.0 - radius, 2.4);
           float focusDistance = distance(vLocal, uFocus);
           float focus = exp(-focusDistance * focusDistance * 0.7) * uFocusStrength;
+          float depthFade = mix(0.4, 1.0, smoothstep(19.0, 10.5, vDepth));
           vec3 color = vColor * (1.0 + focus * 1.8);
-          float alpha = (core * 0.72 + halo * 0.34) * uOpacity * (1.0 + focus * 0.8);
+          float alpha = (core * 0.72 + halo * 0.34) * uOpacity * depthFade * (1.0 + focus * 0.8);
           gl_FragColor = vec4(color, alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -315,12 +321,12 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
     return material;
   };
 
-  const networkAtmosphereMaterial = (group, uniforms) => trackMaterial(group, new THREE.ShaderMaterial({
+  const networkAtmosphereMaterial = (group, uniforms, colorA = NETWORK_CYAN) => trackMaterial(group, new THREE.ShaderMaterial({
     uniforms: {
       uOpacity: { value: 1 },
       uTime: uniforms.time,
       uLimeMix: { value: 0.34 },
-      uColorA: { value: new THREE.Color(NETWORK_CYAN) },
+      uColorA: { value: new THREE.Color(colorA) },
       uColorB: { value: new THREE.Color(LIME) }
     },
     vertexShader: `
@@ -495,22 +501,20 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
 
   const buildHero = () => {
     const group = createGroup("hero");
-    if (!heroVisual) {
-      group.userData.float = 0;
-      group.userData.spin = 0;
-      group.userData.radius = 0;
-      return group;
-    }
     const sphere = new THREE.Group();
     const radius = 5.15;
     group.add(sphere);
 
-    const nodeCount = quality.detail > 0.7 ? 88 : quality.detail > 0.5 ? 76 : 64;
+    /* The four hero project orbs reuse existing node instances. Their fibonacci
+       indices are stable, so the interaction layer and the glow layer agree. */
+    const PROJECT_NODE_INDICES = [13, 26, 39, 52];
+    const projectNodes = new Set(PROJECT_NODE_INDICES);
+    const nodeCount = quality.detail > 0.7 ? 130 : quality.detail > 0.5 ? 104 : 84;
     const nodePositions = new Float32Array(nodeCount * 3);
     const nodeColors = new Float32Array(nodeCount * 3);
     const nodes = [];
     const golden = Math.PI * (3 - Math.sqrt(5));
-    const cyan = new THREE.Color(NETWORK_CYAN);
+    const cyan = new THREE.Color(HERO_NETWORK_CYAN);
     const lime = new THREE.Color(LIME);
     const neutral = new THREE.Color(0x87979b);
     const bright = new THREE.Color(0xd8f8ff);
@@ -592,6 +596,7 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
     };
     const heroState = {
       uniforms,
+      sphere,
       dragging: false,
       pointerId: -1,
       lastX: 0,
@@ -601,7 +606,10 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       velocityPitch: 0,
       focus: 0,
       focusIndex: -1,
-      focusTarget: 0
+      focusTarget: 0,
+      hoverEase: 0,
+      hoverTarget: 0,
+      projectNodeCount: PROJECT_NODE_INDICES.length
     };
     group.userData.hero = heroState;
 
@@ -633,7 +641,8 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       dummy.updateMatrix();
       nodeMesh.setMatrixAt(i, dummy.matrix);
 
-      if (i % 13 === 0) nodeColor.copy(lime);
+      if (projectNodes.has(i)) nodeColor.copy(lime);
+      else if (i % 13 === 0) nodeColor.copy(lime).multiplyScalar(0.82);
       else if (i % 17 === 0) nodeColor.setHex(0xf1f5f2);
       else nodeColor.copy(cyan).multiplyScalar(0.72 + (depth + 1) * 0.14);
       nodeColors[i * 3] = nodeColor.r;
@@ -661,6 +670,96 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
     const halos = new THREE.Points(haloGeometry, networkPointMaterial(group, uniforms, 1, 0.5));
     halos.frustumCulled = false;
     sphere.add(halos);
+
+    /* Radar blips: one ring cycle per node, driven entirely on the GPU. Project
+       nodes cycle every 2–3s with larger lime rings; the mesh cycles every
+       2.5–9s with small cyan rings. Random phases keep the surface alive. */
+    let blipSeed = 0x9e3779b9;
+    const blipRandom = () => {
+      blipSeed = (blipSeed * 1664525 + 1013904223) >>> 0;
+      return blipSeed / 4294967296;
+    };
+    const blipPositions = new Float32Array(nodePositions);
+    const blipColors = new Float32Array(nodeCount * 3);
+    const blipPhases = new Float32Array(nodeCount);
+    const blipPeriods = new Float32Array(nodeCount);
+    const blipSizes = new Float32Array(nodeCount);
+    const blipProject = new Float32Array(nodeCount);
+    for (let i = 0; i < nodeCount; i += 1) {
+      const isProject = projectNodes.has(i);
+      const color = isProject ? lime : cyan;
+      blipColors[i * 3] = color.r;
+      blipColors[i * 3 + 1] = color.g;
+      blipColors[i * 3 + 2] = color.b;
+      blipPhases[i] = blipRandom();
+      blipPeriods[i] = isProject ? 2 + blipRandom() : 2.5 + blipRandom() * 6.5;
+      blipSizes[i] = isProject ? 3.5 + blipRandom() * 0.4 : 1.95 + blipRandom() * 0.35;
+      blipProject[i] = isProject ? 1 : 0;
+    }
+    const blipGeometry = keep(new THREE.BufferGeometry());
+    blipGeometry.setAttribute("position", new THREE.BufferAttribute(blipPositions, 3));
+    blipGeometry.setAttribute("aColor", new THREE.BufferAttribute(blipColors, 3));
+    blipGeometry.setAttribute("aPhase", new THREE.BufferAttribute(blipPhases, 1));
+    blipGeometry.setAttribute("aPeriod", new THREE.BufferAttribute(blipPeriods, 1));
+    blipGeometry.setAttribute("aSize", new THREE.BufferAttribute(blipSizes, 1));
+    blipGeometry.setAttribute("aProject", new THREE.BufferAttribute(blipProject, 1));
+    const blipMaterial = trackMaterial(group, new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: uniforms.time,
+        uPixelRatio: uniforms.pixelRatio,
+        uOpacity: { value: 1 }
+      },
+      vertexShader: `
+        attribute vec3 aColor;
+        attribute float aPhase;
+        attribute float aPeriod;
+        attribute float aSize;
+        attribute float aProject;
+        uniform float uTime;
+        uniform float uPixelRatio;
+        varying vec3 vColor;
+        varying float vDepth;
+        varying float vProgress;
+        varying float vProject;
+        void main() {
+          vColor = aColor;
+          vProject = aProject;
+          vProgress = fract(uTime / aPeriod + aPhase);
+          vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+          vDepth = -viewPosition.z;
+          gl_PointSize = aSize * uPixelRatio * (210.0 / max(1.0, -viewPosition.z));
+          gl_Position = projectionMatrix * viewPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform float uOpacity;
+        varying vec3 vColor;
+        varying float vDepth;
+        varying float vProgress;
+        varying float vProject;
+        void main() {
+          float radius = length(gl_PointCoord - vec2(0.5)) * 2.0;
+          if (radius > 1.0) discard;
+          float edge = abs(radius - vProgress * 0.92);
+          float ring = 1.0 - smoothstep(0.0, 0.075, edge);
+          float fade = 1.0 - vProgress;
+          float core = (1.0 - smoothstep(0.0, 0.2, radius)) * (1.0 - smoothstep(0.0, 0.22, vProgress));
+          float depth = mix(0.32, 1.0, smoothstep(19.0, 10.5, vDepth));
+          float alpha = (ring * fade * 0.62 + core * 0.5) * uOpacity * depth;
+          vec3 color = vColor * mix(0.9, 1.18, vProject);
+          gl_FragColor = vec4(color, alpha);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    }));
+    const blips = new THREE.Points(blipGeometry, blipMaterial);
+    blips.frustumCulled = false;
+    sphere.add(blips);
+    heroState.blipCount = nodeCount;
 
     const pulseCount = quality.detail > 0.7 ? 14 : quality.detail > 0.5 ? 10 : 7;
     const pulsePositions = new Float32Array(pulseCount * 3);
@@ -696,7 +795,7 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
         quality.detail > 0.7 ? 48 : 32,
         quality.detail > 0.7 ? 32 : 20
       )),
-      networkAtmosphereMaterial(group, uniforms)
+      networkAtmosphereMaterial(group, uniforms, HERO_NETWORK_CYAN)
     );
     sphere.add(atmosphere);
 
@@ -711,14 +810,14 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       seeds[i * 4 + 1] = 0.04 + random() * 0.05;
       seeds[i * 4 + 2] = random();
       seeds[i * 4 + 3] = orbit;
-    }, [NETWORK_CYAN, LIME, WHITE]);
+    }, [HERO_NETWORK_CYAN, LIME, WHITE]);
     sphere.add(dust.mesh);
 
     const focusPoint = new THREE.Vector3();
     const focusColor = new THREE.Color(0xf4fdff);
     // Project existing instances; never add or move rendering geometry.
     const projectPoint = new THREE.Vector3();
-    heroState.projectOrbs = () => [13, 26, 39, 52].map((index) => {
+    heroState.projectOrbs = () => PROJECT_NODE_INDICES.map((index) => {
       projectPoint.fromArray(nodePositions, index * 3)
         .applyMatrix4(sphere.matrixWorld).project(camera);
       return {
@@ -748,42 +847,48 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       }
 
       if (best !== heroState.focusIndex) {
-        if (heroState.focusIndex >= 0) {
-          nodeColor
-            .setRGB(
-              nodeColors[heroState.focusIndex * 3],
-              nodeColors[heroState.focusIndex * 3 + 1],
-              nodeColors[heroState.focusIndex * 3 + 2]
-            );
-          nodeMesh.setColorAt(heroState.focusIndex, nodeColor);
-        }
         if (best >= 0) {
           uniforms.focus.value.set(
             nodePositions[best * 3],
             nodePositions[best * 3 + 1],
             nodePositions[best * 3 + 2]
           );
-          nodeMesh.setColorAt(best, focusColor);
         }
-        nodeMesh.instanceColor.needsUpdate = true;
         heroState.focusIndex = best;
       }
       heroState.focusTarget = best >= 0 ? 1 : 0;
     };
 
     heroState.clearFocus = () => {
-      if (heroState.focusIndex >= 0) {
-        nodeColor
-          .setRGB(
-            nodeColors[heroState.focusIndex * 3],
-            nodeColors[heroState.focusIndex * 3 + 1],
-            nodeColors[heroState.focusIndex * 3 + 2]
-          );
-        nodeMesh.setColorAt(heroState.focusIndex, nodeColor);
-        nodeMesh.instanceColor.needsUpdate = true;
-        heroState.focusIndex = -1;
-      }
+      heroState.focusIndex = -1;
       heroState.focusTarget = 0;
+    };
+
+    /* Depth brightness and the gentle project flicker are baked into the
+       existing instanced node colours, so the mesh keeps one material and one
+       draw call while the sphere turns. */
+    const depthColor = new THREE.Color();
+    const depthPoint = new THREE.Vector3();
+    heroState.applyColors = (time) => {
+      for (let i = 0; i < nodeCount; i += 1) {
+        if (i === heroState.focusIndex) {
+          nodeMesh.setColorAt(i, focusColor);
+          continue;
+        }
+        depthPoint
+          .set(nodePositions[i * 3], nodePositions[i * 3 + 1], nodePositions[i * 3 + 2])
+          .applyEuler(sphere.rotation)
+          .applyEuler(group.rotation);
+        const depth = Math.max(0, Math.min(1, depthPoint.z / radius * 0.5 + 0.5));
+        const isProject = projectNodes.has(i);
+        const flicker = isProject ? 1 + Math.sin(time * 2.2 + i * 1.7) * 0.16 : 1;
+        const brightness = (isProject ? 0.66 + depth * 0.54 : 0.24 + depth * 0.6) * flicker;
+        depthColor
+          .setRGB(nodeColors[i * 3], nodeColors[i * 3 + 1], nodeColors[i * 3 + 2])
+          .multiplyScalar(brightness);
+        nodeMesh.setColorAt(i, depthColor);
+      }
+      nodeMesh.instanceColor.needsUpdate = true;
     };
 
     group.userData.radius = radius;
@@ -802,12 +907,16 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       group.rotation.y += (pointer.x * 0.065 - group.rotation.y) * follow;
 
       if (!heroState.dragging) {
-        sphere.rotation.y += (0.055 + heroState.velocityYaw) * dt;
+        heroState.hoverEase += (heroState.hoverTarget - heroState.hoverEase) * Math.min(1, dt * 5);
+        const spinScale = 1 - heroState.hoverEase * 0.88;
+        sphere.rotation.y += (0.055 * spinScale + heroState.velocityYaw) * dt;
         sphere.rotation.x = Math.max(-0.42, Math.min(0.42, sphere.rotation.x + heroState.velocityPitch * dt));
         const decay = Math.pow(0.935, dt * 60);
         heroState.velocityYaw *= decay;
         heroState.velocityPitch *= decay;
       }
+
+      heroState.applyColors(time);
 
       for (let i = 0; i < pulseMeta.length; i += 1) {
         const pulse = pulseMeta[i];
@@ -2075,7 +2184,7 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
     lastRender = time;
     update(dt, time / 1000);
     renderer.render(scene, camera);
-    if (currentGroup === groups.hero && !overlayActive && groups.hero.userData.hero?.projectOrbs) {
+    if (currentGroup === groups.hero && !overlayActive) {
       window.dispatchEvent(new CustomEvent("prototype:hero-orbs", {
         detail: groups.hero.userData.hero.projectOrbs()
       }));
@@ -2120,6 +2229,8 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
         hero.pointerId = -1;
         hero.velocityYaw = 0;
         hero.velocityPitch = 0;
+        hero.hoverTarget = 0;
+        hero.hoverEase = 0;
         hero.clearFocus?.();
       }
     }
@@ -2196,6 +2307,15 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       state.velocityYaw = 0;
       state.velocityPitch = 0;
     }
+    markActivity();
+    start();
+  };
+
+  /* The project-orb overlay owns hit testing; the renderer only eases its spin. */
+  const onHeroProjectHover = (event) => {
+    const state = groups.hero?.userData.hero;
+    if (!state) return;
+    state.hoverTarget = event.detail?.active ? 1 : 0;
     markActivity();
     start();
   };
@@ -2344,6 +2464,7 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
   window.addEventListener("prototype:network-reset", onNetworkReset);
   window.addEventListener("prototype:overlay", onOverlay);
   window.addEventListener("prototype:tour-active", onTour);
+  window.addEventListener("prototype:hero-project-hover", onHeroProjectHover);
   document.addEventListener("visibilitychange", onVisibility);
   canvas.addEventListener("webglcontextlost", onContextLost);
   canvas.addEventListener("webglcontextrestored", onContextRestored);
@@ -2379,6 +2500,7 @@ export function createSceneBackground({ canvas, reducedMotion = false, heroVisua
       window.removeEventListener("prototype:network-reset", onNetworkReset);
       window.removeEventListener("prototype:overlay", onOverlay);
       window.removeEventListener("prototype:tour-active", onTour);
+      window.removeEventListener("prototype:hero-project-hover", onHeroProjectHover);
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       canvas.removeEventListener("webglcontextrestored", onContextRestored);
