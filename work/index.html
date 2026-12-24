@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Complete project catalogue of Paul Howard Chavez — selected work, ongoing development, on-hold projects, archived records, and experimental studies, with evidence and limits.">
+  <title>Project Catalogue | Paul Howard Chavez</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/typography.css?v=13">
+  <link rel="stylesheet" href="../css/prototype.css?v=26">
+  <link rel="stylesheet" href="../css/catalogue.css?v=1">
+  <link rel="stylesheet" href="../css/site-fade.css?v=1">
+  <link rel="stylesheet" href="../fonts/plex.css">
+  <script src="../js/site-reload.js?v=1"></script>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="nav shell" data-responsive-nav aria-label="Main navigation">
+      <a class="wordmark" href="../index.html" aria-label="Paul Howard Chavez, portfolio home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>PAUL HOWARD</span>
+        <span class="wordmark-suffix" aria-hidden="true">/ PH—003</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation menu">Menu</button>
+      <div class="nav-links" id="primary-links">
+        <a href="./" aria-current="page">Work</a>
+        <a href="../journal/index.html">Journal</a>
+        <a href="../about/">About</a>
+        <a href="../index.html#scene-contact">Contact</a>
+        <a class="nav-lab" href="../beyond-the-portfolio/">Lab <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="cat-shell" id="main-content">
+    <header class="cat-header">
+      <p class="cat-eyebrow">Project catalogue / 17 tracks</p>
+      <h1>All projects, with scope and evidence.</h1>
+      <p class="cat-lead">A conventional, complete index of the 17 approved historical tracks. Classification describes how each record is presented here — not a claim that it is shipped, deployed, or commercially ready. Café Common Ground leads as the flagship; featured placement for PC Tracker and SojiBot remains deferred until verification.</p>
+      <div class="cat-switch" role="group" aria-label="Project browsing mode">
+        <a href="../index.html#scene-hero">Signal Sphere exploration <span aria-hidden="true">↗</span></a>
+        <a href="./" aria-current="page">Conventional project list</a>
+      </div>
+      <dl class="cat-legend" aria-label="Classification legend">
+        <div><dt class="tag-flagship">Flagship / selected work</dt><dd>Lead case study and publicly supportable scoped work. Not a deployment claim.</dd></div>
+        <div><dt class="tag-deferred">Catalogue / featured deferred</dt><dd>Listed with evidence and limits; featured or case-study promotion waits for verification.</dd></div>
+        <div><dt class="tag-onhold">On hold</dt><dd>Real projects with paused or limited public surfaces; concise entries only.</dd></div>
+        <div><dt class="tag-archive">Archive / lab / metadata</dt><dd>Historical or exploratory records, plus journal metadata kept separate from project cards.</dd></div>
+      </dl>
+    </header>
+
+    <section class="cat-section" aria-labelledby="cat-selected">
+      <div class="cat-section-head">
+        <div><p>01 / Selected work</p><h2 id="cat-selected">Selected work</h2></div>
+        <span>Publicly supportable projects, presented with scope, evidence, and limits. Café Common Ground is foregrounded as the flagship.</span>
+      </div>
+      <div class="cat-grid">
+        <article class="cat-card cat-card--flagship" id="track-01">
+          <div class="cat-card__top">
+            <span class="cat-status cat-status--flagship tag-flagship">Flagship / ongoing development</span>
+            <span class="cat-card__id">TRACK 01 / P—00</span>
+          </div>
+          <h3>Café Common Ground</h3>
+          <p>A multi-portal café web application exploring customer ordering, reservations, and operations workflows through an Astro/React codebase (separate CCG codebase).</p>
+          <div class="cat-media">
+            <figure><img src="../assets/cafe.jpg" alt="Café Common Ground local homepage showing café illustration, introduction, and menu categories." loading="lazy" width="1600" height="1000"><figcaption>Local build — homepage. Illustrative content only.</figcaption></figure>
+            <figure><img src="../assets/cafemenu.jpg" alt="Café Common Ground local menu page showing search, category filters, and coffee cards." loading="lazy" width="1600" height="1000"><figcaption>Local build — menu browse. Prices and availability illustrative.</figcaption></figure>
+          </div>
+          <p class="cat-card__evidence"><strong>Limits:</strong> Ongoing development; historical local test/report artifacts are reported and not rerun. Showcase acceptance is not independently verified. No launch, commercial, production, or verified deployed-runtime claim.</p>
+          <div class="cat-card__actions">
+            <a class="primary" href="../projects/cafe.html">Read the flagship case study ↗</a>
+            <a href="../journal/index.html#evt-926713b3078640">2026-12-22 journal record</a>
+          </div>
+        </article>
+
+        <article class="cat-card" id="track-02">
+          <div class="cat-card__top">
+            <span class="cat-status cat-status--selected tag-selected">Selected work / source-verified</span>
+            <span class="cat-card__id">TRACK 02 / P—01</span>
+          </div>
+          <h3>Browser Tracker</h3>
+          <p>A Manifest V3 browser extension (source in this portfolio repo) that estimates foreground browsing activity and local aggregates with an opt-in portfolio bridge.</p>
+          <img src="../assets/tracker.jpg" alt="Browser Tracker local extension interface capture." loading="lazy" width="1200" height="750">
+          <p class="cat-card__evidence"><strong>Limits:</strong> Public source confirmed on 2026-11-20 (<code>evt-8d7c9ea53c76ae</code>); it documents a local Manifest V3 extension. The inspected source does not establish a separate Python desktop dashboard or content script, and no store release or formal privacy assurance is claimed.</p>
+          <div class="cat-card__actions">
+            <a class="primary" href="../projects/browser-tracker.html#demo">Open project documentation ↗</a>
+            <a href="../assets/tracker.webm">Local demo (20 s)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-section" aria-labelledby="cat-deferred">
+      <div class="cat-section-head">
+        <div><p>02 / Catalogue placement</p><h2 id="cat-deferred">Catalogue — featured deferred</h2></div>
+        <span>Real, source-backed projects listed without unsupported promotion. Featured case-study placement waits for evidence verification.</span>
+      </div>
+      <div class="cat-grid">
+        <article class="cat-card" id="track-03">
+          <div class="cat-card__top">
+            <span class="cat-status cat-status--deferred tag-deferred">Catalogue / featured deferred</span>
+            <span class="cat-card__id">TRACK 03</span>
+          </div>
+          <h3>PC Tracker</h3>
+          <p>A Python desktop widget for at-a-glance PC monitoring, with a separate unreleased local v0.1.2 expansion kept distinct from the public widget.</p>
+          <p class="cat-card__evidence"><strong>Evidence:</strong> Public widget git-confirmed (2026-09-26, <code>evt-a654936d84315e</code>, <code>KuyaPol/PC-Tracker-Widget</code>). Local v0.1.2 is a separate recovery checkpoint (2026-12-01, <code>evt-ba855aafd190b6</code>, local source record), not a public release. No installer, readiness, or all-features claim.</p>
+          <div class="cat-card__actions">
+            <a href="../journal/index.html#evt-a654936d84315e">2026-09-26 journal record</a>
+            <a href="https://github.com/KuyaPol/PC-Tracker-Widget/commit/c10e3364a632044557529fb06c655bb5f168085b" target="_blank" rel="noopener noreferrer">Public source commit ↗</a>
+          </div>
+        </article>
+        <article class="cat-card" id="track-04">
+          <div class="cat-card__top">
+            <span class="cat-status cat-status--deferred tag-deferred">Catalogue / featured deferred</span>
+            <span class="cat-card__id">TRACK 04</span>
+          </div>
+          <h3>SojiBot</h3>
+          <p>A local Discord bot beta for inactivity monitoring and role management, documented as a source record.</p>
+          <p class="cat-card__evidence"><strong>Evidence:</strong> Public repo git-confirmed (2025-06-30, <code>evt-5281f00906fdb7</code>). No claim of live operation, adoption counts, or community members being users.</p>
+          <div class="cat-card__actions">
+            <a href="../journal/index.html#evt-5281f00906fdb7">2025-06-30 journal record</a>
+            <a href="https://github.com/KuyaPol/SojiBot/commit/3ec72ac9dcb5a4a0c0714426acb52fbef0e57f72" target="_blank" rel="noopener noreferrer">Public source commit ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-section" aria-labelledby="cat-hold">
+      <div class="cat-section-head">
+        <div><p>03 / On hold</p><h2 id="cat-hold">On hold</h2></div>
+        <span>Real projects with paused or limited public surfaces. Concise entries; no product or runtime claims.</span>
+      </div>
+      <div class="cat-compact">
+        <article class="cat-card" id="track-05">
+          <div class="cat-card__top"><span class="cat-status cat-status--onhold tag-onhold">On hold / case study</span><span class="cat-card__id">TRACK 05</span></div>
+          <h3>SEREIN</h3>
+          <p>An on-hold Python task-orchestration case study exploring supervised execution controls, approval gates, and state recovery in simulation.</p>
+          <p class="cat-card__evidence">Reported/documented local source; simulation evidence only. No live agent execution or public release claim.</p>
+          <div class="cat-card__actions"><a href="../projects/serein.html">Read case study ↗</a><a href="../journal/index.html#evt-59e7353c4edae2">Journal record</a></div>
+        </article>
+        <article class="cat-card" id="track-06">
+          <div class="cat-card__top"><span class="cat-status cat-status--onhold tag-onhold">On hold / prototypes</span><span class="cat-card__id">TRACK 06</span></div>
+          <h3>SEREIN Office</h3>
+          <p>Visual office and handoff-animation prototypes exploring how agent work could be represented spatially.</p>
+          <p class="cat-card__evidence">Documented prototype record (2026-12-23, <code>evt-8d5cb3548862c7</code>). No product or runtime claim.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-8d5cb3548862c7">Journal record</a></div>
+        </article>
+        <article class="cat-card" id="track-07">
+          <div class="cat-card__top"><span class="cat-status cat-status--onhold tag-onhold">On hold / local prototype</span><span class="cat-card__id">TRACK 07</span></div>
+          <h3>Live Voice to Text / Voice to Text Studio</h3>
+          <p>A local Windows voice-to-text studio prototype (v1.1 source inspected) exploring faster-whisper transcription and export/summary workflows. Same project identity as the historical portfolio listing.</p>
+          <img src="../assets/projects/voice-page.jpg" alt="Live Voice to Text project documentation page capture." loading="lazy" width="1200" height="750">
+          <p class="cat-card__evidence">Owner-confirmed identity (<code>evt-040dda90fbd74b</code>, 2026-11-13). Runtime, installer, original dates, and dependencies unverified; no file timestamp promoted to implementation date.</p>
+          <div class="cat-card__actions"><a href="../projects/live-voice-to-text.html">Open project documentation ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-section" aria-labelledby="cat-archive">
+      <div class="cat-section-head">
+        <div><p>04 / Archive &amp; studies</p><h2 id="cat-archive">Archived records and studies</h2></div>
+        <span>Historical or exploratory work preserved as part of the development record, not foregrounded as current products.</span>
+      </div>
+      <div class="cat-compact">
+        <article class="cat-card" id="track-08">
+          <div class="cat-card__top"><span class="cat-status cat-status--archive tag-archive">Archived study</span><span class="cat-card__id">TRACK 08</span></div>
+          <h3>LIGHTS ON</h3>
+          <p>A cinematic web motion study focused on title integration and visual sequencing.</p>
+          <p class="cat-card__evidence">Documented local source/history (<code>evt-b0051bb5dd1a47</code>). Archived; not a product release.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-b0051bb5dd1a47">Journal record</a></div>
+        </article>
+        <article class="cat-card" id="track-09">
+          <div class="cat-card__top"><span class="cat-status cat-status--archive tag-archive">Archived design study</span><span class="cat-card__id">TRACK 09</span></div>
+          <h3>AMBIENT</h3>
+          <p>A private glass-dashboard and motion study exploring ambient UI treatment.</p>
+          <p class="cat-card__evidence">Reported/documented local work (<code>evt-751ded6bae28c6</code>). Archived/private; no public demo claim.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-751ded6bae28c6">Journal record</a></div>
+        </article>
+        <article class="cat-card" id="track-10">
+          <div class="cat-card__top"><span class="cat-status cat-status--archive tag-archive">Archived repository record</span><span class="cat-card__id">TRACK 10</span></div>
+          <h3>TradingView Journal Analysis</h3>
+          <p>An archived trading-journal analysis repository preserved as part of the development record.</p>
+          <p class="cat-card__evidence">Git-confirmed public upload (2026-03-08, <code>evt-4ee06d43196a43</code>). Historical record only; not combined with Trading Journal Web 2.0.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-4ee06d43196a43">Journal record</a><a href="https://github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/b2dee1acec96d430c9a31ede22f5d88a33999859" target="_blank" rel="noopener noreferrer">Source commit ↗</a></div>
+        </article>
+        <article class="cat-card" id="track-11">
+          <div class="cat-card__top"><span class="cat-status cat-status--archive tag-archive">Archived proposal</span><span class="cat-card__id">TRACK 11</span></div>
+          <h3>Trading Journal Web 2.0</h3>
+          <p>An archived trading-journal website proposal preserved separately from the earlier TradingView journal project.</p>
+          <p class="cat-card__evidence">Git-confirmed initial commit (2026-03-31, <code>evt-e8e1595bf43fe6</code>). Proposal/early record; identities kept separate.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-e8e1595bf43fe6">Journal record</a><a href="https://github.com/KuyaPol/TradingJournalWeb2.0/commit/67d539019370b85df621205e18603bd910caefd8" target="_blank" rel="noopener noreferrer">Source commit ↗</a></div>
+        </article>
+        <article class="cat-card" id="track-12">
+          <div class="cat-card__top"><span class="cat-status cat-status--archive tag-archive">Archived school-era prototype</span><span class="cat-card__id">TRACK 12</span></div>
+          <h3>Scoreboard</h3>
+          <p>An early multi-sport scoreboard web prototype from the school-era development record.</p>
+          <p class="cat-card__evidence">Git-confirmed (2022-12-02, <code>evt-bb431d797415b0</code>). Historical prototype.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-bb431d797415b0">Journal record</a><a href="https://github.com/KuyaPol/Scoreboard/commit/eb5372e1f33dfe9fbfa2b45cf2af13f5f53c6d1f" target="_blank" rel="noopener noreferrer">Source commit ↗</a></div>
+        </article>
+        <article class="cat-card" id="track-13">
+          <div class="cat-card__top"><span class="cat-status cat-status--archive tag-archive">Archived academic project</span><span class="cat-card__id">TRACK 13</span></div>
+          <h3>Grade 12 Homeroom System</h3>
+          <p>A Grade 12 homeroom web system preserved from a 2023 school archive, with PHP/SQL/HTML/CSS/JS source inspected.</p>
+          <p class="cat-card__evidence"><strong>Lead Developer · School Project</strong> (owner-reported). Archive upload 2023-04-17, file timestamps 2023-04-05–15 Asia/Manila (<code>evt-f1a221eb05271c</code>). No solely-authored, production, final-research, grade, real-student-data, or functioning attendance/chat claim; no raw archive or database exposed.</p>
+          <div class="cat-card__actions"><a href="../journal/index.html#evt-f1a221eb05271c">Journal record</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-section" aria-labelledby="cat-lab">
+      <div class="cat-section-head">
+        <div><p>05 / Experimental Lab</p><h2 id="cat-lab">Experimental studies</h2></div>
+        <span>Secondary lab space: exploratory studies and illustrative exercises, clearly labelled as non-production.</span>
+      </div>
+      <div class="cat-grid">
+        <article class="cat-card" id="track-15">
+          <div class="cat-card__top"><span class="cat-status cat-status--lab tag-lab">Experimental Lab</span><span class="cat-card__id">TRACK 15</span></div>
+          <h3>Interactive Experiments</h3>
+          <p>A collection of Canvas and Three.js interaction studies used to explore motion and interface behavior.</p>
+          <img src="../assets/projects/experiments-page.jpg" alt="Interactive Experiments project documentation page capture." loading="lazy" width="1200" height="750">
+          <p class="cat-card__evidence">Git-confirmed source (<code>evt-50ba7aced3421c</code>). Experimental; not a release.</p>
+          <div class="cat-card__actions"><a class="primary" href="../projects/interactive-experiments.html">Open lab record ↗</a></div>
+        </article>
+        <article class="cat-card" id="track-16">
+          <div class="cat-card__top"><span class="cat-status cat-status--lab tag-lab">Experimental Lab / illustrative</span><span class="cat-card__id">TRACK 16</span></div>
+          <h3>Beyond the Portfolio</h3>
+          <p>Illustrative dashboard studies (finance, inventory, PC health) used as design/implementation exercises with sample data.</p>
+          <p class="cat-card__evidence">Git-confirmed concept-studies record (<code>evt-5ee1abc2c1fcdb</code>). Illustrative sample data only; no real-user or business-data claim. Also hosts the interactive Project Network.</p>
+          <div class="cat-card__actions"><a class="primary" href="../beyond-the-portfolio/">Enter the lab ↗</a><a href="../journal/index.html#evt-5ee1abc2c1fcdb">Journal record</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cat-section" aria-labelledby="cat-infra">
+      <div class="cat-section-head">
+        <div><p>06 / Infrastructure</p><h2 id="cat-infra">Supporting infrastructure</h2></div>
+        <span>The portfolio system itself — documented as infrastructure/self case study, not competing with the flagship client/product work.</span>
+      </div>
+      <article class="cat-card cat-card--wide" id="track-14">
+        <div class="cat-card__top"><span class="cat-status cat-status--selected tag-selected">Active infrastructure / self case study</span><span class="cat-card__id">TRACK 14</span></div>
+        <h3>Portfolio</h3>
+        <p>This portfolio itself: a Signal Sphere-led interface and engineering-journal system for presenting projects and documented growth.</p>
+        <p class="cat-card__evidence">Git-confirmed/source-inspected active infrastructure (<code>evt-3fafa6f0b2c8df</code>, <code>evt-7ad1cfef803f93</code>, <code>evt-371d746e2447fd</code>). Not framed as a client product, and not a deployment claim.</p>
+        <div class="cat-card__actions"><a href="../index.html#scene-hero">Explore the Signal Sphere ↗</a><a href="../journal/index.html#evt-3fafa6f0b2c8df">Journal record</a></div>
+      </article>
+
+      <aside class="cat-meta-entry" id="track-17" aria-label="Journal metadata, not a project card">
+        <span class="cat-status cat-status--archive tag-archive">Journal metadata — not a project card</span>
+        <h3 style="margin:12px 0 6px;font:600 1.15rem/1.3 var(--font-display,system-ui,sans-serif);">GitHub profile history (Track 17)</h3>
+        <p style="margin:0;color:#d6ded8;font-size:.92rem;max-width:78ch;">GitHub profile README updates (<code>evt-e31320788db3a2</code>, 2021-09-22; later profile metadata) are preserved as historical context in the Engineering Journal only. This is a history signal, not a released software project, case study, or selected work card. Earliest GitHub activity is not proof of the first programming date. <a href="../journal/index.html#evt-e31320788db3a2">View journal record</a></p>
+      </aside>
+
+      <div class="cat-note">
+        <h3>Catalogue notes</h3>
+        <p>Every one of the 17 approved tracks has exactly one catalogue entry. No 2024 project records were located; that period remains an explicit gap, not evidence of inactivity. Classification does not imply shipped, deployed, or commercially ready status. <a href="../journal/index.html">Read the Engineering Journal →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cat-footer">
+    <a href="../index.html#scene-hero">← Signal Sphere / home</a>
+    <a href="../journal/index.html">Engineering Journal</a>
+    <a href="../about/">About</a>
+    <a href="../index.html#scene-contact">Contact</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+  </footer>
+
+  <script src="../js/nav.js?v=2"></script>
+  <script src="../js/site-fade.js?v=2"></script>
+</body>
+</html>

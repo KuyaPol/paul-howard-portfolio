@@ -1,0 +1,700 @@
+/* Phase 4.4 — interactive development-journal dial and shared views.
+   Dark editorial styling adapted from the approved portfolio-record prototype;
+   all colour and type tokens come from the public portfolio system. */
+
+.journal-controls {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 14px) clamp(20px, 5vw, 80px) 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.journal-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: rgba(17, 24, 32, .78);
+}
+
+.jt-view,
+.jt-reset {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 10px 16px;
+  font: 500 var(--type-label)/1.3 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+
+.jt-view:hover,
+.jt-reset:hover {
+  color: var(--text);
+}
+
+.jt-view.is-selected {
+  background: var(--lime);
+  color: var(--on-accent);
+}
+
+.journal-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.journal-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 500 var(--type-label)/1.3 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.journal-tools select {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 10px;
+  min-height: 44px;
+  font: 400 var(--type-small)/1.3 var(--font-mono);
+  max-width: 190px;
+}
+
+.jt-reset {
+  border-color: var(--line);
+}
+
+.result-count {
+  color: var(--muted);
+  font: 400 var(--type-label)/1.4 var(--font-mono);
+  white-space: nowrap;
+}
+
+.journal-empty {
+  max-width: 1100px;
+  min-height: min(48svh, 420px);
+  margin: 0 auto;
+  padding: 48px clamp(24px, 5vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.journal-empty[hidden] { display: none; }
+.journal-empty h2 { margin: 0 0 10px; font: 600 clamp(28px, 4vw, 48px)/1.05 var(--font-display); }
+.journal-empty p:not(.journal-eyebrow) { margin: 0; color: var(--muted); }
+
+body.jt-mode-timeline .journal-main {
+  max-width: none;
+  padding: 0;
+}
+
+body.jt-mode-timeline .journal-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+
+/* ---------- Interactive dial hero ---------- */
+
+.jt-hero {
+  --jt-bg: #090b0e;
+  --jt-white: #f1f5f2;
+  --jt-muted: #aaa29f;
+  --jt-lav: #c6b4f8;
+  --jt-line: rgba(248, 240, 235, .13);
+  position: relative;
+  min-height: 600px;
+  height: min(920px, calc(100svh - 160px));
+  max-height: 920px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--jt-bg);
+}
+
+.dial-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: default;
+}
+
+.dial-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(9, 11, 14, .88) 0%, transparent 16%, transparent 51%, rgba(9, 11, 14, .48) 69%, #090b0e 100%),
+    linear-gradient(90deg, rgba(9, 11, 14, .24), transparent 36%, transparent 86%, rgba(9, 11, 14, .18));
+}
+
+.stage-label {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  left: clamp(24px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #bfb0c8;
+  font: 400 12px "IBM Plex Mono", monospace;
+  letter-spacing: .09em;
+  pointer-events: none;
+}
+
+.stage-label span:first-child {
+  font-size: 17px;
+  color: #e5d6fa;
+}
+
+.stage-hint {
+  position: absolute;
+  z-index: 2;
+  right: clamp(24px, 5vw, 80px);
+  top: 34px;
+  color: #bfb0c8;
+  font: 400 12px "IBM Plex Mono", monospace;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+.jt-hero .content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+  align-items: end;
+  gap: 40px;
+  padding: 0 clamp(24px, 5vw, 80px) clamp(32px, 5vh, 60px);
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.jt-hero .copy,
+.jt-hero .record-card {
+  pointer-events: auto;
+}
+
+.jt-hero .copy {
+  max-width: 760px;
+}
+
+.jt-breadcrumb {
+  margin: 0 0 18px;
+  color: #b8a9c5;
+  font: 500 12px/1.5 var(--font-body);
+}
+
+.jt-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jt-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: #b8a9c5;
+}
+
+.jt-breadcrumb a {
+  color: inherit;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.jt-breadcrumb a:hover {
+  color: var(--jt-white);
+  text-decoration-color: currentColor;
+}
+
+.jt-hero .copy h1 {
+  font: 700 clamp(54px, 6.2vw, 96px)/.92 var(--font-display);
+  letter-spacing: -.045em;
+  margin: 0 0 20px;
+  color: var(--jt-white);
+  text-shadow: 0 3px 25px #090b0e, 0 0 55px #090b0e;
+}
+
+.jt-hero .copy h1 em {
+  font-weight: 700;
+  color: #e9dbfb;
+}
+
+.jt-hero .copy p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #b9afb1;
+  max-width: 420px;
+  margin: 0 0 22px;
+  text-shadow: 0 1px 5px #090b0e;
+}
+
+.jt-hero .actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jt-hero .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 13px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.jt-hero .btn-primary {
+  background: #e8e0f9;
+  color: #17121e;
+}
+
+.jt-hero .btn-primary:hover {
+  background: #fff;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #b4aab4;
+  margin-top: 18px;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.legend span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.git-confirmed { background: #c7f36b; }
+.dot.verified { background: #a5dba6; }
+.dot.documented { background: #c6b4f8; }
+.dot.reported { background: #ba9b87; }
+
+/* ---------- Synchronized detail card ---------- */
+
+.record-card {
+  min-width: 0;
+  max-width: 360px;
+  justify-self: end;
+  padding: 18px 20px;
+  background: linear-gradient(140deg, rgba(36, 29, 39, .94), rgba(18, 14, 21, .94));
+  border: 1px solid rgba(248, 240, 235, .18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(14px);
+  color: var(--jt-white);
+}
+
+.record-content {
+  max-height: min(12svh, 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #756781 transparent;
+}
+
+.customer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--jt-line);
+  border-radius: 50%;
+  font: 500 12px "IBM Plex Mono", monospace;
+  color: #e5d6fa;
+}
+
+.record-project {
+  min-width: 0;
+  flex: 1;
+}
+
+.customer-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.customer-company,
+.event-date {
+  color: var(--jt-muted);
+  font: 400 12px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .05em;
+}
+
+.status {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--jt-line);
+  font: 500 12px "IBM Plex Mono", monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #e0d0eb;
+}
+
+.status.git-confirmed { color: #d9f7a2; border-color: rgba(199, 243, 107, .35); background: rgba(199, 243, 107, .1); }
+.status.verified { color: #c9ecc7; border-color: rgba(165, 219, 166, .35); background: rgba(165, 219, 166, .1); }
+.status.documented { color: #ded2ff; border-color: rgba(198, 180, 248, .35); background: rgba(198, 180, 248, .1); }
+.status.reported { color: #e0bfa8; border-color: rgba(186, 155, 135, .35); background: rgba(186, 155, 135, .1); }
+
+.card-divider {
+  height: 1px;
+  background: var(--jt-line);
+  margin: 12px 0;
+}
+
+.record-content h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 6px 0 8px;
+  letter-spacing: -.03em;
+}
+
+.record-content p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #c7bdc8;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.record-role { color: #e6d9fb !important; font-size: 12px !important; }
+
+.record-content .outcome {
+  color: #aaa0af;
+}
+
+.record-role {
+  color: #e6d9fb !important;
+  font-size: 12px !important;
+}
+
+.record-content .outcome::before {
+  content: "OUTCOME / GAPS";
+  display: block;
+  font: 500 12px "IBM Plex Mono", monospace;
+  color: #d6c6e2;
+  letter-spacing: .08em;
+  margin: 10px 0 4px;
+}
+
+.source-detail {
+  margin: 10px 0;
+  color: #b8a9c5;
+  font-size: 12px;
+}
+
+.source-detail summary {
+  cursor: pointer;
+  padding: 3px 0;
+}
+
+.source-detail p {
+  font-size: 12px;
+}
+
+.source-detail a {
+  color: #d9f7a2;
+  overflow-wrap: anywhere;
+}
+
+.chart-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 500 12px "IBM Plex Mono", monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #b8a9c5;
+  margin: 12px 0 6px;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  height: 40px;
+}
+
+.chart .week {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+}
+
+.chart .week .block {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: #81739e;
+}
+
+.chart .week.git-confirmed .block { background: #c7f36b; }
+.chart .week.verified .block { background: #a5dba6; }
+.chart .week.documented .block { background: #c6b4f8; }
+.chart .week.reported .block { background: #ba9b87; }
+.chart .week.selected .block {
+  background: #ebdfff;
+  box-shadow: 0 0 6px #c6b4f8;
+}
+
+.chart .gap {
+  align-self: end;
+  color: #6f6575;
+  font: 400 12px "IBM Plex Mono", monospace;
+  text-align: center;
+}
+
+.chart-note {
+  margin: 5px 0 0;
+  color: #8f8594;
+  font: 400 12px/1.45 "IBM Plex Mono", monospace;
+}
+
+.month-scale {
+  display: flex;
+  justify-content: space-between;
+  color: #9b90a0;
+  font: 400 12px "IBM Plex Mono", monospace;
+  margin-top: 4px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 12px;
+}
+
+.record-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.record-controls button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--jt-line);
+  background: rgba(255, 255, 255, .04);
+  color: var(--jt-white);
+  font: 400 15px "IBM Plex Mono", monospace;
+}
+
+.record-controls button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, .13);
+}
+
+.record-controls button:disabled {
+  opacity: .35;
+}
+
+.card-index {
+  font: 400 12px "IBM Plex Mono", monospace;
+  color: #a99cac;
+}
+
+/* ---------- Conventional view (JS-enhanced and no-JS baseline) ---------- */
+
+.journal-list-view {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.journal-entry[hidden] {
+  display: none;
+}
+
+.journal-entry[aria-current="true"] {
+  border-color: var(--lime);
+}
+
+.jt-open-dial {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--lime);
+  padding: 6px 10px;
+  min-height: 36px;
+  font: 500 var(--type-label)/1.3 var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.jt-open-dial:hover {
+  background: rgba(199, 243, 107, .08);
+}
+
+/* ---------- Adaptive layouts ---------- */
+
+@media (max-width: 1000px) {
+  .jt-hero .content {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+    gap: 24px;
+  }
+  .jt-hero .copy h1 { font-size: clamp(48px, 7.3vw, 84px); }
+  .record-content h2 { font-size: 17px; }
+}
+
+@media (max-width: 720px) {
+  .journal-empty {
+    min-height: 320px;
+    padding: 40px 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .journal-controls {
+    padding: calc(var(--header-h) + 10px) 20px 10px;
+    gap: 10px;
+  }
+  .journal-tools label { max-width: 100%; flex: 1 1 auto; }
+  .journal-tools select { min-width: 0; max-width: none; width: 100%; }
+  .result-count { width: 100%; }
+  .jt-hero {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* Mobile source order: dial first, then introductory copy, then detail card. */
+  .dial-stage {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    order: 0;
+    width: 100%;
+    height: clamp(300px, 62vw, 440px);
+    margin-top: -4px;
+  }
+  .shade {
+    inset: 0 0 auto;
+    height: calc(clamp(300px, 62vw, 440px));
+    z-index: 1;
+    background: linear-gradient(180deg, #090b0e 0%, transparent 19%, transparent 72%, #090b0e 100%);
+  }
+  .stage-label { top: 10px; left: 20px; z-index: 2; }
+  .stage-label span:first-child { font-size: 13px; }
+  .stage-hint { display: none; }
+  .jt-hero .content {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 0 20px 28px;
+    z-index: 2;
+    margin-top: -12px;
+  }
+  .jt-hero .copy h1 { font-size: clamp(44px, 12vw, 76px); line-height: .9; margin-bottom: 14px; }
+  .jt-hero .copy p { font-size: 14px; margin-bottom: 16px; }
+  .record-card { padding: 16px; }
+  .record-content { max-height: min(55svh, 420px); overflow-y: auto; }
+  .chart { height: 35px; }
+  .journal-list-view { padding: 0 16px; }
+}
+
+@media (min-width: 721px) and (max-height: 800px) {
+  .jt-hero {
+    min-height: 520px;
+    height: calc(100svh - 202px);
+  }
+  .jt-hero .content {
+    gap: 24px;
+    padding-bottom: 12px;
+  }
+  .jt-hero .copy h1 { font-size: clamp(46px, 5.4vw, 72px); margin-bottom: 14px; }
+  .jt-hero .copy p { margin-bottom: 14px; font-size: 14px; }
+  .legend { margin-top: 12px; }
+  .record-card { padding: 7px 12px; }
+  .card-divider { margin-block: 4px; }
+  .record-content { max-height: min(14svh, 108px); overflow-y: auto; }
+  .chart-top { margin: 5px 0 3px; }
+  .chart { height: 32px; }
+  .chart-note { margin: 3px 0; font-size: 12px; line-height: 1.5; }
+}
+
+@media (min-width: 721px) and (min-height: 801px) and (max-height: 960px) {
+  .jt-hero .content { padding-bottom: 18px; }
+  .record-card { padding-block: 12px; }
+  .card-divider { margin-block: 8px; }
+  .record-content { max-height: min(9svh, 76px); }
+}
+
+@media (max-width: 380px) {
+  .journal-switch { width: 100%; }
+  .jt-view { flex: 1; padding: 10px 8px; }
+  .journal-tools label { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-hero *,
+  .journal-controls * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

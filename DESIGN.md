@@ -57,7 +57,7 @@ Keep color roles consistent. Violet is a supporting signal, not a competing prim
 
 - **Display:** Syne, with sans-serif fallbacks. The desktop hero uses `clamp(4.5rem, 2.5rem + 7vw, 9rem)` (72–144px) with the variable font's 600–800 weight range; breakpoint rules adapt it to available width. Section and project headings use Syne with tighter, smaller scales.
 - **Body:** Manrope, with sans-serif fallbacks. Base copy is 1rem / 1.65 (16px); supporting copy generally uses the 0.875rem (14px) `--text-small` token.
-- **Technical:** Visitor-facing eyebrows, metadata, and labels use Manrope at the 0.75rem (12px) `--text-label` token with tracking or uppercase styling. No monospace web font is loaded on the public pages. The Worker admin view uses a system monospace stack (`ui-monospace, SFMono-Regular, Consolas, monospace`) for request IDs.
+- **Technical:** Visitor-facing eyebrows, metadata, and labels use Manrope at the 0.75rem (12px) `--text-label` token with tracking or uppercase styling. The Engineering Journal's interactive dial uses locally hosted IBM Plex Mono for its dated technical labels. The Worker admin view uses a system monospace stack (`ui-monospace, SFMono-Regular, Consolas, monospace`) for request IDs.
 
 Fonts are served locally from `fonts/Syne-variable.ttf` and `fonts/Manrope-variable.ttf`, with their SIL Open Font License notices alongside them. No remote font service is used; system sans-serif fallbacks keep the page legible if a font file fails.
 

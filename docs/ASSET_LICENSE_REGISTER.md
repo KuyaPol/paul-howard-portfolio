@@ -27,7 +27,6 @@ This register documents the fonts, libraries, images, icons, and documents used 
 |---|---|---|
 | `favicon.svg` | Unverified / believed to be project-created | No license or provenance note was found in the repository. Owner confirmation required. |
 | `assets/network/hero-network-static.svg` | Unverified / believed to be project-created | Used as the static Browser Tracker preview. Owner confirmation required. |
-| `assets/docs/SEREIN_Full_Project_Proposal_Paul_Howard_Chavez.pdf` | Project document by Paul Howard | Not a third-party asset. |
 | `assets/docs/SEREIN_Project_Case_Study.pdf` | Project document by Paul Howard | Not a third-party asset. | Public case study PDF; metadata is anonymous in the supplied file, content attributes authorship to Paul Howard Chavez. |
 | SVG network threads in `beyond-the-portfolio/index.html` | Inline decorative SVG | No external source or third-party logo. |
 

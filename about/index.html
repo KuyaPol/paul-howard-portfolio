@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="About Paul Howard Chavez — BSIT student, aspiring software developer, and a grounded mix of software, IT, documentation, community, and creative experience.">
-  <title>About Me | Paul Howard Chavez</title>
+  <meta name="description" content="About Paul Howard Chavez — BSIT student and Developer &amp; Digital Designer based in the Philippines, with project-evidenced software, IT, documentation, and creative experience.">
+  <title>About | Paul Howard Chavez</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../js/site-reload.js?v=1"></script>
 
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../css/typography.css?v=13">
   <link rel="stylesheet" href="../css/prototype.css?v=25">
   <link rel="stylesheet" href="../css/site-fade.css?v=1">
-  <link rel="stylesheet" href="../css/about.css?v=2">
+  <link rel="stylesheet" href="../css/about.css?v=3">
   <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="../fonts/plex.css">
 </head>
@@ -31,12 +31,11 @@
       </a>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation menu">Menu</button>
       <div class="nav-links" id="primary-links">
-        <a href="../index.html#scene-hero">Signal</a>
         <a href="../index.html#scene-work">Work</a>
-        <a href="../index.html#scene-capabilities">Capabilities</a>
+        <a href="../journal/index.html">Journal</a>
         <a href="../about/" aria-current="page">About</a>
         <a href="../index.html#scene-contact">Contact</a>
-        <a class="nav-lab" href="../beyond-the-portfolio/">Beyond <span aria-hidden="true">↗</span></a>
+        <a class="nav-lab" href="../beyond-the-portfolio/">Lab <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -46,14 +45,15 @@
       <div class="about-shell">
         <div>
           <div class="about-hero-top">
-            <p class="section-index">03 / PROFILE — EXPANDED</p>
+            <p class="section-index">Developer &amp; Digital Designer · Based in the Philippines</p>
             <a class="about-back-link" href="../index.html#scene-profile" data-page-fade>← Back to Profile</a>
           </div>
-          <h1 id="about-title">The person behind <span>the projects.</span></h1><a class="button button-secondary" href="../assets/docs/Paul-Howard-Chavez.pdf" download>Download résumé</a>
-          <p class="about-lede">I'm a BSIT student and aspiring software developer interested in practical software, digital tools, and AI-assisted development. I learn by building useful things, then documenting what works, what is still a prototype, and what remains only an idea.</p>
+          <h1 id="about-title">About</h1>
+          <p class="about-lede">I'm Paul Howard Chavez, a BSIT student and developer &amp; digital designer based in the Philippines. The earliest documented activity in my public GitHub history is from 2021. Since then, school projects and Python utilities have led into browser extensions, desktop tools, and full-stack web applications. I care about practical software: clear interfaces, documented decisions, and systems that can be understood and maintained.</p>
+          <p class="about-lede">This portfolio brings current projects, archived studies, and an engineering journal together, from early learning to the work being built today.</p>
           <p class="about-hero-meta">
-            <span>PROFILE / PH—002</span>
-            <span>SOFTWARE · IT · OPERATIONS · CREATIVE</span>
+            <span>DEVELOPER &amp; DIGITAL DESIGNER</span>
+            <span>SOFTWARE / INTERACTION / DOCUMENTATION</span>
           </p>
         </div>
 
@@ -68,21 +68,21 @@
 
     <section class="about-section about-section--tint" aria-labelledby="software-title">
       <div class="about-shell">
-        <p class="section-index">01 / SOFTWARE DEVELOPMENT &amp; IT</p>
+        <p class="section-index">Engineering and design</p>
         <h2 id="software-title">Practical software, learned by building.</h2>
         <div class="about-grid">
           <div>
-            <p>I work mainly in Python and JavaScript, with CustomTkinter for local desktop interfaces. Git and GitHub are part of my normal workflow, and I use PowerShell for small Windows tasks and troubleshooting. I also work with browser extensions and AI-assisted development workflows, using them to plan, debug, and document code while keeping the final decisions mine.</p>
-            <p>The portfolio separates completed work from experiments. Browser Tracker is a source-verified local tool built around a Manifest V3 extension and a Python desktop interface. Live Voice to Text is a concept preview, and Interactive Experiments gathers motion and accessibility studies that are still in progress.</p>
+            <p>My project work spans web applications, browser extensions, and local tools. Cafe Common Ground is an ongoing Astro and React codebase in a separate repository. This portfolio uses HTML, CSS, JavaScript, esbuild, GSAP, and Three.js; Browser Tracker is a local Manifest V3 extension. Python and SQL appear in documented utility and archive projects. Git and GitHub support version control; PowerShell is used for small Windows tasks.</p>
+            <p>Evidence and status are visible on each project: Cafe Common Ground is ongoing local development; Browser Tracker has inspected source but no store release; PC Tracker is a public Python widget; Voice to Text source is documented but runtime is unverified; SEREIN is an on-hold simulation case study. Interactive Experiments contains studies, not released products.</p>
           </div>
           <dl class="about-facts">
             <div class="about-fact">
               <dt>Languages</dt>
-              <dd>Python, JavaScript</dd>
+              <dd>JavaScript, Python</dd>
             </div>
             <div class="about-fact">
               <dt>Interfaces</dt>
-              <dd>CustomTkinter, browser extensions, accessible HTML and CSS</dd>
+              <dd>Astro, React, Manifest V3 extensions, accessible HTML and CSS</dd>
             </div>
             <div class="about-fact">
               <dt>Workflow</dt>
@@ -97,56 +97,65 @@
 
         <div class="about-projects" aria-label="Portfolio work status">
           <article class="about-project">
+            <span class="status status-live">FLAGSHIP / ONGOING DEVELOPMENT</span>
+            <h3>Café Common Ground</h3>
+            <p>A multi-portal café web application in a separate Astro/React codebase. Local build documented; showcase acceptance not independently verified and not a commercial release.</p>
+          </article>
+          <article class="about-project">
             <span class="status status-live">SOURCE-VERIFIED / LOCAL</span>
             <h3>Browser Tracker</h3>
-            <p>Completed local tool record: a browser extension and Python dashboard that report only with explicit permission.</p>
+            <p>A Manifest V3 browser extension with local foreground-time estimation and an opt-in portfolio bridge. No store release claimed.</p>
           </article>
           <article class="about-project">
-            <span class="status status-concept">CONCEPT PREVIEW</span>
+            <span class="status status-concept">ON HOLD / LOCAL PROTOTYPE</span>
             <h3>Live Voice to Text</h3>
-            <p>A Claude-assisted Python script concept. No public demo or completed service is presented.</p>
+            <p>A local Windows voice-to-text studio prototype (v1.1 source inspected). Runtime, installer, and original dates are unverified; no public demo presented.</p>
           </article>
           <article class="about-project">
-            <span class="status status-experiment">EXPERIMENTS</span>
-            <h3>Interactive Experiments</h3>
-            <p>Ongoing studies in motion, generative fields, and accessible interaction.</p>
-          </article>
-          <article class="about-project">
-            <span class="status status-concept">ACTIVE DEVELOPMENT / CASE STUDY</span>
+            <span class="status status-concept">ON HOLD / CASE STUDY</span>
             <h3>SEREIN</h3>
-            <p>Local-first software engineering orchestrator under active development. Validated foundations and disclosed planned milestones, documented in the published case study.</p>
+            <p>An on-hold Python case study exploring supervised execution controls, approval gates, and state recovery in simulation; it is not a live agent product.</p>
+          </article>
+          <article class="about-project">
+            <span class="status status-experiment">EXPERIMENTAL LAB</span>
+            <h3>Interactive Experiments</h3>
+            <p>Canvas and Three.js studies in motion, generative fields, and accessible interaction. Experiments, not released products.</p>
           </article>
         </div>
+
+        <section class="about-workflow" aria-labelledby="workflow-title">
+          <h3 id="workflow-title">How I work</h3>
+          <p>I use AI tools as part of my development workflow for drafting, exploration, and implementation support. Project decisions, integration, and final responsibility remain mine, and the portfolio distinguishes documented source work from reported or unverified claims.</p>
+        </section>
       </div>
     </section>
 
     <section class="about-section" aria-labelledby="operations-title">
       <div class="about-shell">
-        <p class="section-index">02 / ADMINISTRATION &amp; SUPPORT</p>
-        <h2 id="operations-title">Talent Operations &amp; Compliance</h2>
-        <p class="about-subtitle">Documentation &amp; Administrative Support</p>
+        <p class="section-index">Operations and support</p>
+        <h2 id="operations-title">Documentation and administrative support</h2>
+
         <blockquote class="about-quote">"I prepare and complete talent-related contracts and DOLE paperwork using client information provided by the talent manager. My responsibilities focus on accurate data entry, organizing required information, and occasionally entering information through the DOLE online system."</blockquote>
         <ul class="about-scope" aria-label="Scope of documentation support">
           <li><strong>Preparation</strong>Complete the required contract and paperwork forms from information supplied by the talent manager.</li>
           <li><strong>Accuracy</strong>Check entries, organize supporting details, and keep records ready for review.</li>
           <li><strong>System entry</strong>Occasionally enter the prepared information through the DOLE online system.</li>
         </ul>
-        <p class="about-boundary">This is documentation and administrative support. The talent manager supplies the client information; the role does not include independent talent management, client booking coordination, compliance supervision, permit approval, or drafting legal agreements from scratch.</p>
+
       </div>
     </section>
 
     <section class="about-section about-section--tint" aria-labelledby="community-title">
       <div class="about-shell">
-        <p class="section-index">03 / COMMUNITY MANAGEMENT</p>
+        <p class="section-index">Community support</p>
         <h2 id="community-title">Steady support for an active community.</h2>
-        <p class="about-stat"><strong aria-hidden="true">7,600+</strong><span aria-hidden="true">Discord community members</span><span class="sr-only">7,600+ Discord community members</span></p>
         <p>I have supported an active Discord community through moderation, member support, server management, and day-to-day organization. That work is part of a wider community team, so it is presented as shared operational experience rather than sole ownership of the entire community.</p>
       </div>
     </section>
 
     <section class="about-section" aria-labelledby="creative-title">
       <div class="about-shell">
-        <p class="section-index">04 / CREATIVE &amp; FREELANCE</p>
+        <p class="section-index">Creative practice</p>
         <h2 id="creative-title">Creative work with a practical edge.</h2>
         <ul class="about-list">
           <li>
@@ -171,16 +180,21 @@
 
     <section class="about-section about-section--tint" aria-labelledby="education-title">
       <div class="about-shell">
-        <p class="section-index">05 / EDUCATION &amp; CAREER DIRECTION</p>
+        <p class="section-index">Education and direction</p>
         <h2 id="education-title">BSIT foundations, applied through practice.</h2>
-        <p>I'm a BSIT student building a foundation in programming, systems, and practical problem solving. The direction is deliberately grounded: keep learning, ship small tools, improve them through feedback, and be clear about the difference between a finished project, a working prototype, and a concept.</p>
+        <p>I am a BSIT student building a foundation in programming, systems, and practical problem solving. The direction is deliberately grounded: keep learning, ship small tools, improve them through feedback, and be clear about the difference between a finished project, a working prototype, and a concept.</p>
         <p>I'm interested in software development and IT support work where careful learning, dependable documentation, and useful digital tools matter more than grand titles or invented credentials.</p>
       </div>
     </section>
 
     <footer class="about-footer">
       <div class="about-shell">
-        <p>PAUL HOWARD / SIGNAL SYSTEMS</p>
+        <p>PAUL HOWARD / DEVELOPER &amp; DIGITAL DESIGNER · BASED IN THE PHILIPPINES</p>
+        <p class="about-contact-links">
+          <a href="mailto:paulhoward1104@gmail.com">Get in touch</a> ·
+          <a href="https://github.com/KuyaPol" target="_blank" rel="noopener noreferrer">GitHub ↗</a> ·
+          <a href="https://www.linkedin.com/in/paul-howard-chavez-14136b283/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </p>
         <a class="button button-primary" href="../index.html#scene-profile" data-page-fade>← Back to Profile</a>
         <p><a href="../privacy/">Privacy</a> · <a href="../terms/">Terms of Use</a></p>
         <p>SIGNAL / PROFILE · PH—002</p>

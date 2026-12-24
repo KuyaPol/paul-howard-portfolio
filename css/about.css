@@ -142,7 +142,7 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(199, 243, 107, 0.42), rgba(199, 243, 107, 0.02) 68%);
-  box-shadow: 0 0 60px rgba(98, 226, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
 .about-signal__axis {
@@ -274,11 +274,49 @@
   font-size: var(--type-small);
 }
 
+.about-project:first-child {
+  grid-column: 1 / -1;
+  border-color: var(--lime);
+  background: linear-gradient(120deg, rgba(199, 243, 107, .07), var(--surface) 55%);
+}
+
+.about-workflow {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.about-workflow h3 {
+  margin: 0 0 12px;
+  font: 600 var(--type-h3)/1.2 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.about-workflow p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-small);
+  line-height: 1.65;
+}
+
+.about-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+}
+
+.about-contact-links a {
+  color: var(--lime);
+  text-underline-offset: 4px;
+}
+
 .about-quote {
   max-width: 78ch;
   margin: 34px 0 0;
   padding: 4px 0 4px 24px;
-  border-left: 3px solid var(--about-cyan);
+  border-left: 1px solid var(--about-cyan);
   color: var(--text) !important;
   font-size: clamp(1.04rem, 1rem + 0.35vw, 1.28rem) !important;
   line-height: 1.65 !important;

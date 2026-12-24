@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Engineering Journal — a dated, evidence-labelled public record of projects, decisions, and gaps from Paul Howard Chavez.">
+  <title>Engineering Journal | Paul Howard Chavez</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../js/site-reload.js?v=1"></script>
+  <link rel="stylesheet" href="../css/typography.css?v=13">
+  <link rel="stylesheet" href="../css/prototype.css?v=25">
+  <link rel="stylesheet" href="../css/site-fade.css?v=1">
+  <link rel="stylesheet" href="../css/journal-timeline.css?v=1">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="../fonts/plex.css">
+  <style>
+    .journal-main { max-width: 960px; margin: 0 auto; padding: 112px 24px 72px; }
+    .journal-eyebrow { color: var(--lime); font: 500 var(--type-label)/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .journal-main h1 { margin: 12px 0 8px; font: 600 clamp(2.4rem, 5vw, 4.2rem)/1.05 var(--font-display); letter-spacing: -.04em; }
+    .journal-sub { max-width: 68ch; color: var(--muted); font-size: var(--type-body); }
+    .journal-intro { max-width: 72ch; margin-top: 20px; color: var(--text); }
+    .journal-gaps { margin: 32px 0 44px; padding: 18px 20px; border: 1px solid var(--line); background: var(--surface); }
+    .journal-gaps h2 { margin: 0 0 10px; font: 600 var(--type-h3)/1.2 var(--font-display); }
+    .journal-gaps ul, .journal-entry details ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: var(--type-small); line-height: 1.6; }
+    .journal-list { display: grid; gap: 14px; list-style: none; padding: 0; margin: 0; }
+    .journal-entry { padding: 20px 22px; border: 1px solid var(--line); background: var(--surface); }
+    .journal-entry header { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 8px; }
+    .journal-date { margin: 0; color: var(--lime); font: 500 var(--type-label)/1.4 var(--font-mono); }
+    .journal-project { margin: 0; color: var(--muted); font: 500 var(--type-label)/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+    .journal-entry h3 { margin: 0 0 10px; font: 600 var(--type-h3)/1.2 var(--font-display); letter-spacing: -.02em; }
+    .journal-role { color: var(--text); }
+    .journal-role span { margin-left: 12px; color: var(--muted); }
+    .journal-entry p { margin: 0 0 8px; max-width: 76ch; font-size: var(--type-small); line-height: 1.6; }
+    .journal-outcome { color: var(--muted); }
+    .journal-meta { color: var(--muted); font: 400 var(--type-label)/1.5 var(--font-mono); }
+    .journal-meta strong { color: var(--text); }
+    .journal-entry details { margin-top: 10px; }
+    .journal-entry summary { cursor: pointer; color: var(--lime); font: 500 var(--type-label)/1.4 var(--font-mono); }
+    .journal-entry details a { overflow-wrap: anywhere; }
+    .journal-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px; }
+    @media (max-width: 600px) { .journal-main { padding: 96px 16px 56px; } .journal-entry { padding: 16px; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="nav shell" data-responsive-nav aria-label="Main navigation">
+      <a class="wordmark" href="../index.html" aria-label="Paul Howard Chavez, portfolio home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span>PAUL HOWARD</span>
+        <span class="wordmark-suffix" aria-hidden="true">/ PH—003</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation menu">Menu</button>
+      <div class="nav-links" id="primary-links">
+        <a href="../index.html#scene-work">Work</a>
+        <a href="./" aria-current="page">Journal</a>
+        <a href="../about/">About</a>
+        <a href="../index.html#scene-contact">Contact</a>
+        <a class="nav-lab" href="../beyond-the-portfolio/">Lab <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main class="journal-main" id="main-content">
+    <div class="journal-controls" hidden>
+      <div class="journal-switch" role="group" aria-label="Journal view">
+        <button type="button" class="jt-view is-selected" data-view="timeline" aria-pressed="true">Interactive timeline</button>
+        <button type="button" class="jt-view" data-view="list" aria-pressed="false">Chronological list</button>
+      </div>
+      <div class="journal-tools" aria-label="Filter journal records">
+        <label>Year <select id="jt-year"><option value="">All years</option></select></label>
+        <label>Project <select id="jt-project"><option value="">All projects</option></select></label>
+        <label>Date <select id="jt-date"><option value="">All dates</option></select></label>
+        <button type="button" class="jt-reset" id="jt-reset">Reset</button>
+        <span class="result-count" id="jt-count" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <section class="journal-empty" id="journal-empty" hidden aria-live="polite" aria-labelledby="jt-empty-heading">
+      <div>
+        <p class="journal-eyebrow">NO MATCHING RECORDS</p>
+        <h2 id="jt-empty-heading">These filters returned no records.</h2>
+        <p>Keep the current filters, or reset them to see all dated milestones.</p>
+      </div>
+      <button type="button" class="jt-reset" id="jt-empty-reset">Reset filters</button>
+    </section>
+    <section class="jt-hero" id="timeline-view" hidden aria-label="Interactive journal timeline">
+      <div class="dial-stage" id="dial" tabindex="0" role="application" aria-label="Project timeline dial. Drag or use left and right arrow keys, Home or End to choose a record."></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="stage-label" aria-hidden="true"><span id="dial-month">DEC 2026</span><span id="dial-status">DOCUMENTED ACTIVITY</span></div>
+      <div class="stage-hint" aria-hidden="true">DRAG TO EXPLORE</div>
+      <div class="content">
+        <section class="copy" aria-labelledby="jt-heading">
+          <nav class="jt-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Portfolio</a></li><li aria-current="page">Engineering Journal</li></ol></nav>
+          <h1 id="jt-heading">Built, one day<br>at a <em>time.</em></h1>
+          <p>A chronological record of dated milestones, work, and evidence behind the projects. Drag the dial or use the arrow keys; gaps in the record are left as gaps.</p>
+          <div class="actions"><button type="button" class="btn btn-primary" id="jt-latest">Latest record <span aria-hidden="true">→</span></button></div>
+          <div class="legend" aria-label="Evidence colours">
+            <span><i class="dot git-confirmed"></i> Git-confirmed</span>
+            <span><i class="dot verified"></i> Verified</span>
+            <span><i class="dot documented"></i> Documented</span>
+            <span><i class="dot reported"></i> Reported</span>
+          </div>
+        </section>
+        <section class="record-card" id="activity" tabindex="-1" aria-label="Selected project record">
+          <div class="customer-header"><div class="avatar" id="avatar" aria-hidden="true">PH</div><div class="record-project"><div class="customer-name" id="project-name">Project record</div><div class="customer-company" id="record-date">Date</div></div><div class="status" id="record-evidence">Documented</div></div>
+          <div class="card-divider"></div>
+          <div class="record-content" id="record-content">
+            <div class="event-date" id="record-status"></div>
+            <p class="record-role" id="record-role" hidden></p>
+            <h2 id="record-title"></h2>
+            <p id="record-work"></p>
+            <p class="outcome" id="record-outcome"></p>
+            <details class="source-detail"><summary>Record &amp; evidence</summary><p id="record-source"></p><p id="record-basis"></p><p id="record-scope"></p><p id="same-day"></p></details>
+          </div>
+          <div class="chart-top"><div class="chart-title">Recorded weekly activity</div><div class="chart-date" id="chart-date"></div></div>
+          <div class="chart" id="chart" role="group" aria-label="Recorded weeks. Select a week to choose its first record."></div>
+          <p class="chart-note">Recorded weeks only; missing weeks are not inferred.</p>
+          <div class="month-scale" aria-hidden="true"><span id="range-first"></span><span id="range-last"></span></div>
+          <div class="card-bottom"><div class="record-controls"><button type="button" class="pause" id="prev" aria-label="Previous record" title="Previous record">←</button><button type="button" class="pause" id="pause" aria-label="Play timeline" title="Play timeline">▶</button><button type="button" class="pause" id="next" aria-label="Next record" title="Next record">→</button></div><span class="card-index" id="card-index"></span></div>
+        </section>
+      </div>
+    </section>
+    <section id="list-view" class="journal-list-view" aria-label="Conventional chronological journal">
+    <p class="journal-eyebrow">Engineering Journal</p>
+    <h1>Engineering Journal</h1>
+    <p class="journal-sub">A dated record of projects, decisions, and evidence — including gaps.</p>
+    <p class="journal-intro">23 public-safe records from 2021–2026, derived from one sanitized data source. Switch between the interactive dial and the conventional chronological list; filter by date, year, or project. Gaps mean no dated record was found, not that no work happened.</p>
+    <section class="journal-gaps" aria-labelledby="gaps-title">
+      <h2 id="gaps-title">About gaps</h2>
+      <ul><li>No 2024 project records were located. Gaps in the timeline mean records were not found, not that no work happened.</li><li>The 2021 profile README is the earliest GitHub activity found here; it may not be the first programming work.</li><li>Voice to Text Studio&#x27;s original creation date is unknown. File timestamps are not treated as project dates.</li><li>Some work may exist only in local or uncommitted files and is not shown here.</li></ul>
+    </section>
+    <h2 class="sr-only">Chronological entries</h2>
+    <!-- JOURNAL-DATA:START -->
+    <ol class="journal-list" id="journal-list">
+        <li class="journal-entry" id="evt-e31320788db3a2" data-date="2021-09-22" data-year="2021" data-project="GitHub profile history">
+          <header>
+            <p class="journal-date"><time datetime="2021-09-22">2021-09-22</time> · Wednesday</p>
+            <p class="journal-project">GitHub profile history</p>
+          </header>
+          <h3>Create README.md</h3>
+          <p>GitHub profile README creation or username update. Recorded changes: Create README.md.</p>
+          <p class="journal-outcome">Profile record only; not an application release.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Git history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/Cr1ngey/commit/42a65211c86ba987a1a80763c81af0815528fb6a" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/Cr1ngey/commit/42a65211c86ba987a1a80763c81af0815528fb6a</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-bb431d797415b0" data-date="2022-12-02" data-year="2022" data-project="Scoreboard">
+          <header>
+            <p class="journal-date"><time datetime="2022-12-02">2022-12-02</time> · Friday</p>
+            <p class="journal-project">Scoreboard</p>
+          </header>
+          <h3>Scoreboard prototype upload</h3>
+          <p>Sports scoreboard web prototype: repository creation, file uploads and README edits. Recorded changes: Initial commit; Add files via upload; Update README.md.</p>
+          <p class="journal-outcome">README describes a multi-sport prototype with basketball entry and sport switching; incomplete, no runtime rerun.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Git history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (3)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/Scoreboard/commit/eb5372e1f33dfe9fbfa2b45cf2af13f5f53c6d1f" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/Scoreboard/commit/eb5372e1f33dfe9fbfa2b45cf2af13f5f53c6d1f</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/Scoreboard/commit/398e9d01be26a38b768a02c2f55a0424959b1bbd" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/Scoreboard/commit/398e9d01be26a38b768a02c2f55a0424959b1bbd</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/Scoreboard/commit/9b4cb8c55ccbf54175dbc0a2737042222ceaeb2f" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/Scoreboard/commit/9b4cb8c55ccbf54175dbc0a2737042222ceaeb2f</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-f1a221eb05271c" data-date="2023-04-17" data-year="2023" data-project="Grade 12 Homeroom System">
+          <header>
+            <p class="journal-date"><time datetime="2023-04-17">2023-04-17</time> · Monday</p>
+            <p class="journal-project">Grade 12 Homeroom System</p>
+          </header>
+          <h3>School project archive preserved</h3>
+          <p>Archived school homeroom web project. ZIP inventory contains HTML, CSS, JavaScript, PHP and SQL; source includes database read/write/delete operations and attendance, announcement, chat and homeroom interface files.</p>
+          <p class="journal-outcome">Drive upload date confirmed. ZIP metadata shows April 5-15, 2023 internal file timestamps; 36 entries, integrity check passed, downloaded bytes match Drive MD5. Static source inspection only: runtime features, completion, deployment, project team and specific component contributions remain unverified. Paul reports serving as Lead Developer.</p>
+          <p class="journal-role"><strong>Role:</strong> Lead Developer <span><strong>Role evidence:</strong> Owner-reported</span></p>
+          <p class="journal-meta"><strong>Status:</strong> Archived school project / lead role reported · <strong>Evidence:</strong> verified · <strong>Date basis:</strong> Drive file creation/upload in Philippine time; not development start or completion date</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Verified artifact existence, metadata, ZIP integrity and static source structure only. No PHP or SQL executed. Do not publish archive or database contents.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private school archive; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-5281f00906fdb7" data-date="2025-06-30" data-year="2025" data-project="SojiBot">
+          <header>
+            <p class="journal-date"><time datetime="2025-06-30">2025-06-30</time> · Monday</p>
+            <p class="journal-project">SojiBot</p>
+          </header>
+          <h3>SojiBot beta repository</h3>
+          <p>Discord bot repository creation, file uploads and README update. Recorded changes: Initial commit; Add files via upload; Update README.md; Add files via upload; Add files via upload.</p>
+          <p class="journal-outcome">README describes local beta for inactivity monitoring and role management; public production operation unverified.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Git history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (5)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/SojiBot/commit/3ec72ac9dcb5a4a0c0714426acb52fbef0e57f72" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/SojiBot/commit/3ec72ac9dcb5a4a0c0714426acb52fbef0e57f72</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/SojiBot/commit/082705b68adbad5413462ede646f1e48fd944656" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/SojiBot/commit/082705b68adbad5413462ede646f1e48fd944656</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/SojiBot/commit/7d368c19bcf521ab7df624dcd014a1b20b13c636" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/SojiBot/commit/7d368c19bcf521ab7df624dcd014a1b20b13c636</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/SojiBot/commit/927afc0b95d91f6e7011479ea26bccec8499efa5" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/SojiBot/commit/927afc0b95d91f6e7011479ea26bccec8499efa5</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/SojiBot/commit/8bd7fba0eb1ae61a815b857a350430b6a409f4c6" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/SojiBot/commit/8bd7fba0eb1ae61a815b857a350430b6a409f4c6</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-4ee06d43196a43" data-date="2026-03-08" data-year="2026" data-project="TradingView Journal Analysis">
+          <header>
+            <p class="journal-date"><time datetime="2026-03-08">2026-03-08</time> · Sunday</p>
+            <p class="journal-project">TradingView Journal Analysis</p>
+          </header>
+          <h3>Trading journal source upload</h3>
+          <p>Repository initialized and files uploaded. Recorded changes: Initial commit; Add files via upload.</p>
+          <p class="journal-outcome">Repository name and commit activity verified; application functionality and completion not established.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Git history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (2)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/b2dee1acec96d430c9a31ede22f5d88a33999859" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/b2dee1acec96d430c9a31ede22f5d88a33999859</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/646861be2be878c7520b9fef7afec765c559021e" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/646861be2be878c7520b9fef7afec765c559021e</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-e8e1595bf43fe6" data-date="2026-03-31" data-year="2026" data-project="Trading Journal Web 2.0">
+          <header>
+            <p class="journal-date"><time datetime="2026-03-31">2026-03-31</time> · Tuesday</p>
+            <p class="journal-project">Trading Journal Web 2.0</p>
+          </header>
+          <h3>Trading journal 2.0 initial commit</h3>
+          <p>Initial repository commit; README describes another compact, modern trading journal website. Recorded changes: Initial commit.</p>
+          <p class="journal-outcome">Project intent documented; finished product or deployment not established.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Git history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/TradingJournalWeb2.0/commit/67d539019370b85df621205e18603bd910caefd8" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/TradingJournalWeb2.0/commit/67d539019370b85df621205e18603bd910caefd8</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-a654936d84315e" data-date="2026-09-26" data-year="2026" data-project="PC Tracker">
+          <header>
+            <p class="journal-date"><time datetime="2026-09-26">2026-09-26</time> · Saturday</p>
+            <p class="journal-project">PC Tracker</p>
+          </header>
+          <h3>Initial Windows widget</h3>
+          <p>Public Python widget source includes uptime, browser tab counting, configurable desktop UI and interaction toggle.</p>
+          <p class="journal-outcome">Commit and source diff verified; original Windows runtime not rerun.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Source commit verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/PC-Tracker-Widget/commit/c10e3364a632044557529fb06c655bb5f168085b" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/PC-Tracker-Widget/commit/c10e3364a632044557529fb06c655bb5f168085b</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-040dda90fbd74b" data-date="2026-11-13" data-year="2026" data-project="Live Voice to Text">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-13">2026-11-13</time> · Friday</p>
+            <p class="journal-project">Live Voice to Text</p>
+          </header>
+          <h3>Voice-to-text portfolio listing</h3>
+          <p>Initial portfolio lists a Python script concept. Later committed source notes document static/decorative presentation.</p>
+          <p class="journal-outcome">Listing date verified; actual transcription code, engine, recording or microphone integration not present in inspected portfolio. A separate local Voice to Text Studio source tree was found on 2026-12-23; user confirmed on Dec 23 that this is the same portfolio project.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Source commit verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/commit/12b7874c8be8557c76fa0a87bbf1a9d92f3ffa00" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/commit/12b7874c8be8557c76fa0a87bbf1a9d92f3ffa00</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-3fafa6f0b2c8df" data-date="2026-11-13" data-year="2026" data-project="Portfolio">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-13">2026-11-13</time> · Friday</p>
+            <p class="journal-project">Portfolio</p>
+          </header>
+          <h3>Initial portfolio website</h3>
+          <p>Initial static HTML/CSS/JS portfolio with projects, skills, About and contact sections.</p>
+          <p class="journal-outcome">Initial public commit verified; no deployment workflow found for this commit.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Source commit verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/commit/12b7874c8be8557c76fa0a87bbf1a9d92f3ffa00" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/commit/12b7874c8be8557c76fa0a87bbf1a9d92f3ffa00</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-8d7c9ea53c76ae" data-date="2026-11-20" data-year="2026" data-project="Browser Tracker">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-20">2026-11-20</time> · Friday</p>
+            <p class="journal-project">Browser Tracker</p>
+          </header>
+          <h3>Browser extension source</h3>
+          <p>Committed Manifest V3 extension. Current repository documents local tab/activity aggregate tracking and an opt-in dashboard bridge.</p>
+          <p class="journal-outcome">Source existence verified. Current docs identify version 0.2.0; store release and independent installation not established.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Source commit verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/commit/8d23b2fbaefdc24a6f01146dad895ce6cb099159" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/commit/8d23b2fbaefdc24a6f01146dad895ce6cb099159</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-50ba7aced3421c" data-date="2026-11-22" data-year="2026" data-project="Interactive Experiments">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-22">2026-11-22</time> · Sunday</p>
+            <p class="journal-project">Interactive Experiments</p>
+          </header>
+          <h3>Interaction laboratory deep dive</h3>
+          <p>Published documentation for shared Three.js scenes, network interaction and Canvas 2D probes; generative studies and interaction sketches use local visual prototypes.</p>
+          <p class="journal-outcome">Portfolio studies documented; no standalone product or component library release established.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Source commit verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/commit/554b710ccd7c39a51cb9993c9a7381b3ac2e9cb3" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/commit/554b710ccd7c39a51cb9993c9a7381b3ac2e9cb3</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-5ee1abc2c1fcdb" data-date="2026-11-22" data-year="2026" data-project="Beyond the Portfolio">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-22">2026-11-22</time> · Sunday</p>
+            <p class="journal-project">Beyond the Portfolio</p>
+          </header>
+          <h3>Concept studies and local tools</h3>
+          <p>Published local-tool notes and related prototype studies for illustrative finance, inventory and PC-health dashboards with labelled sample data and interaction patterns.</p>
+          <p class="journal-outcome">Concept notes verified; no independent finance, inventory or PC monitoring service claimed.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Source commit verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/commit/554b710ccd7c39a51cb9993c9a7381b3ac2e9cb3" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/commit/554b710ccd7c39a51cb9993c9a7381b3ac2e9cb3</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-d0b98e9e2551f1" data-date="2026-11-24" data-year="2026" data-project="Café Common Ground">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-24">2026-11-24</time> · Tuesday</p>
+            <p class="journal-project">Café Common Ground</p>
+          </header>
+          <h3>Phase 2.5 and Blender preparation</h3>
+          <p>Local Git checkpoints: Phase 2.5 baseline before Blender asset production; Prepare Phase 3 Blender asset production workspace.</p>
+          <p class="journal-outcome">Local commit existence and messages verified. Historical validation language belongs to the commit report; current ordinary integration and production deployment are not established.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Local source history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Local Git author date (Philippine time)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-243057725ab2b6" data-date="2026-11-25" data-year="2026" data-project="Café Common Ground">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-25">2026-11-25</time> · Wednesday</p>
+            <p class="journal-project">Café Common Ground</p>
+          </header>
+          <h3>Beverage models and viewer prototypes</h3>
+          <p>Local Git checkpoints: Phase 3 baseline - six validated beverage models and Blender pipeline; WIP - Codex realism revisions and interactive viewer prototype; Preserve experimental 3D viewer improvements before static menu phase.</p>
+          <p class="journal-outcome">Local commit existence and messages verified. Historical validation language belongs to the commit report; current ordinary integration and production deployment are not established.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Local source history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Local Git author date (Philippine time)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-59e7353c4edae2" data-date="2026-11-29" data-year="2026" data-project="SEREIN">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-29">2026-11-29</time> · Sunday</p>
+            <p class="journal-project">SEREIN</p>
+          </header>
+          <h3>Supervised offline execution controls</h3>
+          <p>Added simulated permission review, approval, execution, monitoring and cancellation UI.</p>
+          <p class="journal-outcome">S5C-A report: 44 targeted tests, 411 full suite tests and 26/26 native UI checks; no live execution authorized.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Owner review pending · <strong>Evidence:</strong> reported · <strong>Date basis:</strong> Dated development record</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Dated record; historical results not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-b0051bb5dd1a47" data-date="2026-11-29" data-year="2026" data-project="LIGHTS ON">
+          <header>
+            <p class="journal-date"><time datetime="2026-11-29">2026-11-29</time> · Sunday</p>
+            <p class="journal-project">LIGHTS ON</p>
+          </header>
+          <h3>Cinematic title integration</h3>
+          <p>Refined title lighting, shadows and final camera fit; corrected title framing after resizing during the intro.</p>
+          <p class="journal-outcome">Harness reports equivalent final states across completion modes and five sizes; final owner visual acceptance pending.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Candidate / review pending · <strong>Evidence:</strong> documented · <strong>Date basis:</strong> Dated project checkpoint</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Source document or artifact records the claim; runtime outcome not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-ba855aafd190b6" data-date="2026-12-01" data-year="2026" data-project="PC Tracker">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-01">2026-12-01</time> · Tuesday</p>
+            <p class="journal-project">PC Tracker</p>
+          </header>
+          <h3>Local v0.1.2 recovery commit</h3>
+          <p>Local Git repository preserves the P0 foundation checkpoint.</p>
+          <p class="journal-outcome">Exact local commit verified; the audit still reports incomplete P0 validation and no release readiness.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Local source history verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Local Git author date (Philippine time)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-751ded6bae28c6" data-date="2026-12-04" data-year="2026" data-project="AMBIENT">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-04">2026-12-04</time> · Friday</p>
+            <p class="journal-project">AMBIENT</p>
+          </header>
+          <h3>Private showcase and motion refinement</h3>
+          <p>Refined private dashboard showcase and motion, including animated and static modes.</p>
+          <p class="journal-outcome">Devlog reports six viewport checks with no horizontal overflow or console errors; private prototype, not deployment.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Archived design study · <strong>Evidence:</strong> reported · <strong>Date basis:</strong> Dated development record</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Dated record; historical results not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-acaaeb6aea2522" data-date="2026-12-10" data-year="2026" data-project="Café Common Ground">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-10">2026-12-10</time> · Thursday</p>
+            <p class="journal-project">Café Common Ground</p>
+          </header>
+          <h3>Authentication visual acceptance</h3>
+          <p>Completed Phase 1.1 visual corrections and local verification; owner approved limited visual scope.</p>
+          <p class="journal-outcome">Reports 15/15 HTTPS browser and 17/17 API tests; an intermittent counter timeout passed on rerun. Security review and production auth not approved.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Limited owner acceptance · <strong>Evidence:</strong> reported · <strong>Date basis:</strong> Dated development record</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Dated record; historical results not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-7ad1cfef803f93" data-date="2026-12-16" data-year="2026" data-project="Portfolio">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-16">2026-12-16</time> · Wednesday</p>
+            <p class="journal-project">Portfolio</p>
+          </header>
+          <h3>Portfolio deployment</h3>
+          <p>Fixed project preview compositing and added project-specific accents.</p>
+          <p class="journal-outcome">GitHub commit and successful Pages workflow confirmed. Obsidian devlog records historical deployment checks; 179 assertions reported, not rerun in this audit.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Commit + Pages workflow verified · <strong>Evidence:</strong> git-confirmed · <strong>Date basis:</strong> Git commit date in Philippine time (UTC+08)</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Commit existence, related documented source or CI workflow only; not a fresh runtime result.</p>
+          <details>
+            <summary>Sources (2)</summary>
+            <ul><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/commit/e7252ca82d3f6d9a2be2a3213147ce2c6bae114d" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/commit/e7252ca82d3f6d9a2be2a3213147ce2c6bae114d</a></li><li><a class="journal-source-link" href="https://github.com/KuyaPol/paul-howard-portfolio/actions/runs/49750332441" target="_blank" rel="noopener noreferrer">github.com/KuyaPol/paul-howard-portfolio/actions/runs/49750332441</a></li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-926713b3078640" data-date="2026-12-22" data-year="2026" data-project="Café Common Ground">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-22">2026-12-22</time> · Tuesday</p>
+            <p class="journal-project">Café Common Ground</p>
+          </header>
+          <h3>Showcase scope and local build</h3>
+          <p>Restricted scope to existing ordinary Customer and Management portals; restored preview ordering flow and reported authentication checks.</p>
+          <p class="journal-outcome">113/113 focused tests reported; final ordering submission, live payments, wallet, live email and schema changes remain locked. No verified deployment.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Showcase pending · <strong>Evidence:</strong> reported · <strong>Date basis:</strong> Dated project checkpoint</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Historical reported work or test result; not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-371d746e2447fd" data-date="2026-12-23" data-year="2026" data-project="Portfolio">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-23">2026-12-23</time> · Wednesday</p>
+            <p class="journal-project">Portfolio</p>
+          </header>
+          <h3>Interactive timeline prototype</h3>
+          <p>Created the single-file Lastseen-style dial as a separate prototype for adapting into the portfolio.</p>
+          <p class="journal-outcome">Syntax passed; visual test used a local Three.js version because CDN was inaccessible. Exact r128 CDN render unverified.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Prototype · <strong>Evidence:</strong> documented · <strong>Date basis:</strong> Dated project checkpoint</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Source document or artifact records the claim; runtime outcome not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+        <li class="journal-entry" id="evt-8d5cb3548862c7" data-date="2026-12-23" data-year="2026" data-project="SEREIN Office">
+          <header>
+            <p class="journal-date"><time datetime="2026-12-23">2026-12-23</time> · Wednesday</p>
+            <p class="journal-project">SEREIN Office</p>
+          </header>
+          <h3>Agent office prototypes</h3>
+          <p>Produced v0.1 and v0.2 visual office prototypes; requested better walking, intentional task handoffs and Codex-to-ARENA verification flow.</p>
+          <p class="journal-outcome">Two ZIP artifacts recorded. Real orchestration and verified agent execution are not established by the prototype records.</p>
+
+          <p class="journal-meta"><strong>Status:</strong> Prototype / iteration · <strong>Evidence:</strong> documented · <strong>Date basis:</strong> Record / artifact date</p>
+          <p class="journal-meta"><strong>Evidence scope:</strong> Source document or artifact records the claim; runtime outcome not independently rerun.</p>
+          <details>
+            <summary>Sources (1)</summary>
+            <ul><li>Private project record; public evidence pending</li></ul>
+          </details>
+        </li>
+    </ol>
+<!-- JOURNAL-DATA:END -->
+    <footer class="journal-footer">
+      <a href="../index.html#scene-work">← Back to selected work</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+    </footer>
+  </main>
+  <script src="../js/nav.js?v=2"></script>
+  <script src="../js/site-fade.js?v=2"></script>
+  <script type="module" src="../js/journal-timeline.js?v=1"></script>
+</body>
+</html>

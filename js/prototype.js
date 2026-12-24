@@ -8,7 +8,7 @@
   const SCENE_FADE_MS = 720;
   const NETWORK_ACTIVATE_MS = 640;
   const NETWORK_STATE_KEY = "phase11:network-state";
-  const PROJECT_NODE_INDEX = { browser: 0, voice: 1, experiments: 2, serein: 3 };
+  const PROJECT_NODE_INDEX = { cafe: 0, browser: 1, voice: 2, experiments: 3, serein: 4 };
   const WHEEL_THRESHOLD = 48;
   const WHEEL_IDLE_MS = 220;
   const TOUCH_THRESHOLD = 56;

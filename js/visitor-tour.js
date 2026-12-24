@@ -10,21 +10,21 @@
     {
       label: "SIGNAL",
       title: "Start at SIGNAL",
-      copy: "The opening scene is SIGNAL. Use the links above or scroll to move between the five main scenes.",
+      copy: "The opening scene is SIGNAL. Use Work, Journal, About, Contact, or the secondary Lab link to navigate; scroll moves between the five main scenes.",
       scene: "scene-hero",
       target: () => document.querySelector("#hero-title") || document.querySelector("#scene-hero")
     },
     {
       label: "WORK",
       title: "Browse selected work",
-      copy: "WORK holds four project records. Open a card to read its deep dive; planned work is clearly marked.",
+      copy: "WORK holds five featured project records, led by Café Common Ground as the flagship. Open a card to read its project documentation, or switch to the conventional list for all 17 approved tracks.",
       scene: "scene-work",
       target: () => document.querySelector("#work-title") || document.querySelector("#scene-work .scene__inner")
     },
     {
       label: "CAPABILITIES",
       title: "See the capabilities",
-      copy: "CAPABILITIES groups practical development, IT support, administration, and creative work.",
+      copy: "CAPABILITIES groups project-evidenced software skills, creative systems, and operational support.",
       scene: "scene-capabilities",
       target: () => document.querySelector("#capabilities-title") || document.querySelector("#scene-capabilities .scene__inner")
     },
@@ -38,14 +38,14 @@
     {
       label: "CONTACT",
       title: "Find the contact routes",
-      copy: "CONTACT collects the available email, GitHub, and LinkedIn links. Contact is optional.",
+      copy: "CONTACT collects email, GitHub, LinkedIn, and the résumé link. Contact is optional.",
       scene: "scene-contact",
       target: () => document.querySelector("#contact-title") || document.querySelector("#scene-contact .contact-layout")
     },
     {
-      label: "BEYOND THE PORTFOLIO",
+      label: "LAB",
       title: "Enter the lab",
-      copy: "BEYOND THE PORTFOLIO is a separate lab for clearly labelled concepts and local tools.",
+      copy: "LAB (Beyond the Portfolio) is a secondary space for clearly labelled concepts, studies, and local tools.",
       scene: "scene-contact",
       target: () => document.querySelector("#lab-inline-title") || document.querySelector(".nav-lab")
     },

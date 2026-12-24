@@ -170,7 +170,7 @@ html.js.is-project-ready .project-shell {
   height: 10px;
   border: 1px solid var(--accent);
   background: rgba(var(--accent-rgb), 0.16);
-  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.4);
+  box-shadow: none;
 }
 
 .project-wordmark__suffix {
@@ -383,7 +383,7 @@ html.js.is-project-ready .project-shell {
 
 .button-primary:hover,
 .button-primary:focus-visible {
-  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
   transform: translateY(-2px);
 }
 
@@ -480,12 +480,12 @@ html.js.is-project-ready .project-shell {
   height: 100%;
   width: var(--w, 60%);
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.55);
+  box-shadow: none;
 }
 
 .trace-row:last-child .trace-row__bar i {
   background: var(--lime);
-  box-shadow: 0 0 12px rgba(199, 243, 107, 0.5);
+  box-shadow: none;
 }
 
 .waveform {
@@ -501,7 +501,7 @@ html.js.is-project-ready .project-shell {
   min-width: 3px;
   height: var(--h, 40%);
   background: linear-gradient(to top, rgba(var(--accent-rgb), 0.28), var(--accent));
-  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.24);
+  box-shadow: none;
 }
 
 .project-section {
@@ -754,7 +754,7 @@ html.js.is-project-ready .project-shell {
 .flow-step.is-active {
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.12);
-  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.12);
+  box-shadow: none;
 }
 
 .flow-step__type {

@@ -32,6 +32,8 @@
         <a href="#scene-lab-hero">Overview</a>
         <a href="#scene-concepts">Concepts</a>
         <a href="#scene-project-network">Network</a>
+        <a href="../journal/index.html">Journal ↗</a>
+        <a href="../about/">About ↗</a>
         <a href="../index.html#scene-contact">Contact ↗</a>
         <a class="nav-lab" href="../index.html">← Portfolio</a>
       </div>
@@ -85,7 +87,7 @@
             <span class="concept-index">C—01 / SIGNAL</span>
             <div class="concept-visual concept-visual-signal" aria-hidden="true"></div>
             <h3>Generative studies</h3>
-            <p>Signal fields, orbit systems, and restrained motion. Visual studies, not data products.</p>
+            <p>Signal fields, orbit systems, and restrained motion are presented as visual studies.</p>
             <button class="study-button" type="button" data-study="study-generative">Explore Study ↗</button>
             <p class="concept-status">ILLUSTRATIVE — NOT A LIVE SERVICE</p>
           </article>
@@ -103,7 +105,7 @@
             <span class="concept-index">C—03 / LOCAL</span>
             <div class="concept-visual concept-visual-local" aria-hidden="true"></div>
             <h3>Local tools / notes</h3>
-            <p>Notes around local-first utilities and Python experiments. No hosted service is implied.</p>
+            <p>Notes on local-first utilities and Python experiments, shown as a local tool study.</p>
             <button class="study-button" type="button" data-study="study-local">Explore Study ↗</button>
             <p class="concept-status">ILLUSTRATIVE — NOT A LIVE SERVICE</p>
           </article>
@@ -116,13 +118,16 @@
         <header class="section-head network-head">
           <p class="section-index">03 / PROJECT NETWORK</p>
           <h2 id="network-title" data-scene-focus tabindex="-1">Explore the systems <span>behind the work.</span></h2>
-          <p class="section-aside">07 NODES / 04 PROJECTS + 03 STUDIES</p>
+          <p class="section-aside">08 NODES / 05 PROJECTS + 03 STUDIES</p>
         </header>
 
-        <div class="network-map" data-network-map data-edges="0-2,2-5,0-1,1-4,2-4,2-6,5-6,4-6,2-3,3-4,3-6">
+        <div class="network-map" data-network-map data-edges="1-3,3-6,1-2,2-5,3-5,3-7,6-7,5-7,3-4,4-5,4-7,0-1,0-3,0-4">
           <div class="network-grid" aria-hidden="true"></div>
 
           <svg class="network-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <line x1="22" y1="42" x2="34" y2="18" />
+            <line x1="22" y1="42" x2="53" y2="28" />
+            <line x1="22" y1="42" x2="62" y2="48" />
             <line x1="34" y1="18" x2="53" y2="28" />
             <line x1="53" y1="28" x2="82" y2="18" />
             <line x1="34" y1="18" x2="38" y2="76" />
@@ -136,7 +141,15 @@
             <line x1="62" y1="48" x2="90" y2="56" />
           </svg>
 
-          <button class="network-node" type="button" data-network-node data-node-id="browser" data-node-index="0" data-node-x="34" data-node-y="18" data-node-depth="-1.2" data-destination="../projects/browser-tracker.html?from=network&amp;node=browser" data-preview-kicker="P—01 / DEEP DIVE" data-preview-title="Browser Tracker" data-preview-meta="SOURCE-VERIFIED" data-preview-copy="Manifest V3 extension, local dashboard bridge, and consent-gated data path. Opens the full source-verified project documentation." aria-label="Browser Tracker, source-verified local prototype. Opens full project documentation.">
+          <button class="network-node network-node--flagship" type="button" data-network-node data-node-id="cafe" data-node-index="0" data-node-x="22" data-node-y="42" data-node-depth="-0.8" data-destination="../projects/cafe.html?from=network&amp;node=cafe" data-preview-kicker="P—00 / FLAGSHIP" data-preview-title="Café Common Ground" data-preview-meta="ONGOING DEVELOPMENT" data-preview-copy="Multi-portal café web application in a separate Astro/React codebase. Local build documented; showcase acceptance not independently verified. Opens the project overview." aria-label="Café Common Ground, flagship project in ongoing development. Opens the project overview; not a launched commercial product.">
+            <span class="node-pin" aria-hidden="true"></span>
+            <span class="node-index">P—00</span>
+            <span class="node-name">Café Common Ground</span>
+            <span class="node-tag">FLAGSHIP</span>
+            <span class="node-summary">Ongoing multi-portal café application. Local build documented, not a commercial release.</span>
+          </button>
+
+          <button class="network-node" type="button" data-network-node data-node-id="browser" data-node-index="1" data-node-x="34" data-node-y="18" data-node-depth="-1.2" data-destination="../projects/browser-tracker.html?from=network&amp;node=browser" data-preview-kicker="P—01 / DEEP DIVE" data-preview-title="Browser Tracker" data-preview-meta="SOURCE-VERIFIED" data-preview-copy="Manifest V3 extension, local dashboard bridge, and consent-gated data path. Opens the full source-verified project documentation." aria-label="Browser Tracker, source-verified local prototype. Opens full project documentation.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">P—01</span>
             <span class="node-name">Browser Tracker</span>
@@ -144,15 +157,15 @@
             <span class="node-summary">Manifest V3 extension and local dashboard. Opens full project documentation.</span>
           </button>
 
-          <button class="network-node" type="button" data-network-node data-node-id="voice" data-node-index="1" data-node-x="38" data-node-y="76" data-node-depth="0.8" data-destination="../projects/live-voice-to-text.html?from=network&amp;node=voice" data-preview-kicker="P—02 / DEEP DIVE" data-preview-title="Live Voice to Text" data-preview-meta="CONCEPT RECORD" data-preview-copy="A labelled concept for turning live voice input into text, with no transcription engine in this repository. Opens full concept documentation." aria-label="Live Voice to Text, concept record. Opens full concept documentation.">
+          <button class="network-node" type="button" data-network-node data-node-id="voice" data-node-index="2" data-node-x="38" data-node-y="76" data-node-depth="0.8" data-destination="../projects/live-voice-to-text.html?from=network&amp;node=voice" data-preview-kicker="P—02 / ON HOLD" data-preview-title="Live Voice to Text" data-preview-meta="ON HOLD / LOCAL PROTOTYPE" data-preview-copy="On-hold Windows voice-to-text studio; v1.1 source inspected, runtime and release details unverified. Opens the project record." aria-label="Live Voice to Text, on-hold local prototype. Opens the project documentation.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">P—02</span>
             <span class="node-name">Live Voice to Text</span>
-            <span class="node-tag">CONCEPT</span>
-            <span class="node-summary">Labelled concept preview. Opens full concept documentation.</span>
+            <span class="node-tag">ON HOLD</span>
+            <span class="node-summary">Local Windows prototype on hold; runtime unverified.</span>
           </button>
 
-          <button class="network-node" type="button" data-network-node data-node-id="experiments" data-node-index="2" data-node-x="53" data-node-y="28" data-node-depth="-0.5" data-destination="../projects/interactive-experiments.html?from=network&amp;node=experiments" data-preview-kicker="P—03 / DIGITAL LAB" data-preview-title="Interactive Experiments" data-preview-meta="SOURCE-VERIFIED" data-preview-copy="A working lab record of the prototypes' motion, geometry, and interaction techniques, with live lightweight demonstrations. Opens full project documentation." aria-label="Interactive Experiments, digital laboratory. Opens full project documentation with interactive demonstrations.">
+          <button class="network-node" type="button" data-network-node data-node-id="experiments" data-node-index="3" data-node-x="53" data-node-y="28" data-node-depth="-0.5" data-destination="../projects/interactive-experiments.html?from=network&amp;node=experiments" data-preview-kicker="P—03 / DIGITAL LAB" data-preview-title="Interactive Experiments" data-preview-meta="SOURCE-VERIFIED" data-preview-copy="A working lab record of the prototypes' motion, geometry, and interaction techniques, with live lightweight demonstrations. Opens full project documentation." aria-label="Interactive Experiments, digital laboratory. Opens full project documentation with interactive demonstrations.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">P—03</span>
             <span class="node-name">Interactive Experiments</span>
@@ -160,15 +173,15 @@
             <span class="node-summary">Motion, geometry, and interaction techniques. Opens the interactive lab record.</span>
           </button>
 
-          <button class="network-node network-node--planned" type="button" data-network-node data-node-id="serein" data-node-index="3" data-node-x="62" data-node-y="48" data-node-depth="-0.2" data-destination="../projects/serein.html?from=network&amp;node=serein" data-preview-kicker="P—04 / CASE STUDY" data-preview-title="SEREIN" data-preview-meta="ACTIVE DEVELOPMENT / DISCLOSED" data-preview-copy="A local-first software engineering orchestrator under active development, with validated foundations and disclosed planned milestones. Opens the case study overview." aria-label="SEREIN, active-development local-first software engineering orchestrator case study. Opens the case study overview; planned milestones are disclosed.">
+          <button class="network-node network-node--planned" type="button" data-network-node data-node-id="serein" data-node-index="4" data-node-x="62" data-node-y="48" data-node-depth="-0.2" data-destination="../projects/serein.html?from=network&amp;node=serein" data-preview-kicker="P—04 / ON HOLD" data-preview-title="SEREIN" data-preview-meta="ON HOLD / CASE STUDY" data-preview-copy="An on-hold Python task-orchestration case study exploring supervised execution controls, approval gates, and state recovery in simulation. Opens the case study record." aria-label="SEREIN, on-hold Python task-orchestration case study in simulation. Opens the case study overview.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">P—04</span>
             <span class="node-name">SEREIN</span>
-            <span class="node-tag">CASE STUDY</span>
-            <span class="node-summary">Active-development orchestrator with disclosed milestones. Opens the case study overview.</span>
+            <span class="node-tag">ON HOLD</span>
+            <span class="node-summary">Task-orchestration case study in simulation. Opens the case study overview.</span>
           </button>
 
-          <button class="network-node" type="button" data-network-node data-node-id="generative" data-node-index="4" data-node-x="67" data-node-y="74" data-node-depth="1.1" data-target-dialog="study-generative" data-preview-kicker="STUDY C—01" data-preview-title="Generative studies" data-preview-meta="ILLUSTRATIVE STUDY" data-preview-copy="Signal fields, orbit systems, and restrained motion. Opens the existing study documentation here in the lab." aria-label="Generative studies, study C—01. Signal fields, orbit systems, and restrained motion. Opens the existing study documentation.">
+          <button class="network-node" type="button" data-network-node data-node-id="generative" data-node-index="5" data-node-x="67" data-node-y="74" data-node-depth="1.1" data-target-dialog="study-generative" data-preview-kicker="STUDY C—01" data-preview-title="Generative studies" data-preview-meta="ILLUSTRATIVE STUDY" data-preview-copy="Signal fields, orbit systems, and restrained motion. Opens the existing study documentation here in the lab." aria-label="Generative studies, study C—01. Signal fields, orbit systems, and restrained motion. Opens the existing study documentation.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">C—01</span>
             <span class="node-name">Generative studies</span>
@@ -176,7 +189,7 @@
             <span class="node-summary">Signal fields, orbit systems, restrained motion. Opens the study notes panel.</span>
           </button>
 
-          <button class="network-node" type="button" data-network-node data-node-id="interaction" data-node-index="5" data-node-x="82" data-node-y="18" data-node-depth="-0.9" data-target-dialog="study-interaction" data-preview-kicker="STUDY C—02" data-preview-title="Interaction sketches" data-preview-meta="ILLUSTRATIVE STUDY" data-preview-copy="Flip, focus, and state studies for accessible interfaces, with keyboard paths as part of the design. Opens the existing study documentation here in the lab." aria-label="Interaction sketches, study C—02. Focus and state studies with keyboard paths. Opens the existing study documentation.">
+          <button class="network-node" type="button" data-network-node data-node-id="interaction" data-node-index="6" data-node-x="82" data-node-y="18" data-node-depth="-0.9" data-target-dialog="study-interaction" data-preview-kicker="STUDY C—02" data-preview-title="Interaction sketches" data-preview-meta="ILLUSTRATIVE STUDY" data-preview-copy="Flip, focus, and state studies for accessible interfaces, with keyboard paths as part of the design. Opens the existing study documentation here in the lab." aria-label="Interaction sketches, study C—02. Focus and state studies with keyboard paths. Opens the existing study documentation.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">C—02</span>
             <span class="node-name">Interaction sketches</span>
@@ -184,7 +197,7 @@
             <span class="node-summary">Focus and state studies with keyboard paths. Opens the study notes panel.</span>
           </button>
 
-          <button class="network-node" type="button" data-network-node data-node-id="local" data-node-index="6" data-node-x="90" data-node-y="56" data-node-depth="0.3" data-target-dialog="study-local" data-preview-kicker="STUDY C—03" data-preview-title="Local tools / notes" data-preview-meta="ILLUSTRATIVE STUDY" data-preview-copy="Notes around local-first utilities and Python experiments. No hosted service is implied. Opens the existing study documentation here in the lab." aria-label="Local tools and notes, study C—03. Local-first utility notes with no hosted service. Opens the existing study documentation.">
+          <button class="network-node" type="button" data-network-node data-node-id="local" data-node-index="7" data-node-x="90" data-node-y="56" data-node-depth="0.3" data-target-dialog="study-local" data-preview-kicker="STUDY C—03" data-preview-title="Local tools / notes" data-preview-meta="ILLUSTRATIVE STUDY" data-preview-copy="Notes on local-first utilities and Python experiments, shown as a local tool study. Opens the existing study documentation here in the lab." aria-label="Local tools and notes, study C—03. Local-first utility notes with no hosted service. Opens the existing study documentation.">
             <span class="node-pin" aria-hidden="true"></span>
             <span class="node-index">C—03</span>
             <span class="node-name">Local tools / notes</span>
@@ -195,8 +208,8 @@
           <aside class="network-detail" id="network-detail" aria-live="polite">
             <p class="network-detail__kicker">NETWORK / IDLE</p>
             <p class="network-detail__title">Choose a node</p>
-            <p class="network-detail__copy">Four project destinations open dedicated documentation, including the Interactive Experiments lab and the SEREIN case study. Three studies open their notes here.</p>
-            <p class="network-detail__action">HOVER OR FOCUS TO PREVIEW · ACTIVATE TO OPEN</p>
+            <p class="network-detail__copy">Five project destinations open dedicated documentation, led by Café Common Ground as the flagship. Three studies open their notes here.</p>
+            <p class="network-detail__action">HOVER OR FOCUS TO PREVIEW · CLICK, TAP, OR PRESS ENTER TO OPEN</p>
           </aside>
         </div>
 
@@ -237,7 +250,7 @@
       </section>
       <section>
         <h3>TECHNOLOGIES</h3>
-        <p>Three.js and WebGL for the geometry, JavaScript for the scene states, CSS transforms and opacity for the crossfade, plus GSAP ScrollTrigger and the Web Animations API in the portfolio's scroll motion. No second 3D library was added.</p>
+        <p>Three.js and WebGL provide the geometry, with JavaScript for scene states and CSS transforms and opacity for the crossfade. The portfolio uses GSAP ScrollTrigger and the Web Animations API for scroll motion.</p>
       </section>
       <section>
         <h3>INTERACTION</h3>
@@ -321,7 +334,7 @@
       </section>
       <section>
         <h3>TECHNOLOGIES</h3>
-        <p>JavaScript, Manifest V3, browser storage APIs including storage.local and storage.session, the alarms, idle, and tabs APIs, and local message connections between the extension and the page. Python is listed in the portfolio for a desktop interface and a voice-to-text concept, but no Python source is present in this repository, so those are presented as concepts rather than verified builds.</p>
+        <p>The inspected source uses JavaScript, Manifest V3, browser storage APIs (including storage.local and storage.session), alarms, idle, tabs, and local message connections between the extension and the page. It does not show a content script or a separate Python desktop dashboard. The portfolio also documents a Café Common Ground multi-portal web app in a separate codebase and local Python prototypes under on-hold or archived status.</p>
       </section>
       <section>
         <h3>INTERACTION</h3>
@@ -333,13 +346,13 @@
       </section>
       <section>
         <h3>CURRENT STATUS</h3>
-        <p>Implemented locally: the extension, the local dashboard connection, the sample concept toggles, and the extension documentation. Concept only: the Claude-assisted voice-to-text script and the Python desktop interface. No hosted service is offered.</p>
+        <p>Implemented locally: the Manifest V3 extension, opt-in local dashboard connection, sample concept toggles, and extension documentation. On hold or archived: the Windows voice-to-text studio (v1.1 source inspected; runtime unverified) and Python utility records. Runtime and release status are documented with each project.</p>
       </section>
       <a class="text-link study-doc-link" href="../docs/local-tools-notes.md">Read the study notes ↗</a>
     </div>
   </dialog>
 
   <script src="../js/nav.js?v=2"></script>
-  <script src="../js/prototype.js?v=6"></script>
+  <script src="../js/prototype.js?v=7"></script>
 </body>
 </html>

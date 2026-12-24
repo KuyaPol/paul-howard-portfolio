@@ -505,9 +505,9 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     const radius = 5.15;
     group.add(sphere);
 
-    /* The four hero project orbs reuse existing node instances. Their fibonacci
+    /* The five hero project orbs reuse existing node instances. Their fibonacci
        indices are stable, so the interaction layer and the glow layer agree. */
-    const PROJECT_NODE_INDICES = [13, 26, 39, 52];
+    const PROJECT_NODE_INDICES = [13, 26, 39, 52, 65];
     const projectNodes = new Set(PROJECT_NODE_INDICES);
     const nodeCount = quality.detail > 0.7 ? 130 : quality.detail > 0.5 ? 104 : 84;
     const nodePositions = new Float32Array(nodeCount * 3);
@@ -763,7 +763,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     heroState.blipCount = nodeCount;
     const projectPalette = new THREE.Color();
     heroState.setProjectAccent = (project, accent) => {
-      const projectIndex = ["browser", "voice", "experiments", "serein"].indexOf(project);
+      const projectIndex = ["cafe", "browser", "voice", "experiments", "serein"].indexOf(project);
       const nodeIndex = projectIndex < 0 ? -1 : PROJECT_NODE_INDICES[projectIndex];
       if (heroState.hoveredProject >= 0) {
         const previous = PROJECT_NODE_INDICES[heroState.hoveredProject];
@@ -2012,6 +2012,16 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
 
   const activeVisual = document.querySelector(".scene.is-active")?.dataset.visual || "hero";
   let currentGroup = getGroup(activeVisual);
+  const findVisualElement = (name) =>
+    [...document.querySelectorAll(".scene[data-visual]")].find((element) => element.dataset.visual === name) || null;
+  const isInViewport = (element) => {
+    if (!element) return true;
+    const rect = element.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  };
+  let activeVisualElement = findVisualElement(activeVisual);
+  let visualInViewport = isInViewport(activeVisualElement);
+  let visualObserver = null;
   let transition = null;
   currentGroup.visible = true;
   setGroupOpacity(currentGroup, 1);
@@ -2150,14 +2160,17 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     geometries: 0,
     textures: 0,
     lastFrameMs: 0,
-    tier: quality.tier
+    tier: quality.tier,
+    pixelRatio: renderer.getPixelRatio(),
+    visualInViewport,
+    running: false
   };
   if (groups.hero?.userData.hero) stats.hero = groups.hero.userData.hero;
   stats.heroBounds = heroBounds;
   stats.profile = profileState;
   window.__prototypeSceneStats = stats;
 
-  const canRun = () => tierActive && enabled && visible && !overlayActive && !tourActive && !reducedMotion && !disposed;
+  const canRun = () => tierActive && enabled && visible && visualInViewport && !overlayActive && !tourActive && !reducedMotion && !disposed;
   const markActivity = () => { lastActivity = performance.now(); };
   const pointerSettled = () =>
     Math.abs(pointer.targetX - pointer.x) < 0.002 &&
@@ -2199,6 +2212,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     document.documentElement.classList.remove("no-webgl");
     document.documentElement.classList.add("has-webgl");
     layout();
+    stats.pixelRatio = renderer.getPixelRatio();
     markActivity();
     start();
     return true;
@@ -2242,18 +2256,40 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
   const start = () => {
     if (running || !canRun()) return;
     running = true;
+    stats.running = true;
     lastTime = 0;
     frameId = requestAnimationFrame(frame);
   };
 
   const stop = () => {
     running = false;
+    stats.running = false;
     cancelAnimationFrame(frameId);
   };
+
+  if ("IntersectionObserver" in window) {
+    visualObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target !== activeVisualElement) continue;
+        visualInViewport = entry.isIntersecting && entry.intersectionRatio > 0;
+        stats.visualInViewport = visualInViewport;
+        if (visualInViewport) {
+          markActivity();
+          start();
+        } else stop();
+      }
+    }, { threshold: 0 });
+    document.querySelectorAll(".scene[data-visual]").forEach((element) => visualObserver.observe(element));
+  }
 
   const setVisual = (name) => {
     const next = getGroup(name);
     if (next === currentGroup) return;
+
+    activeVisualElement = findVisualElement(name);
+    visualInViewport = isInViewport(activeVisualElement);
+    stats.visualInViewport = visualInViewport;
+    if (!visualInViewport) stop();
 
     if (name === "profile") next.userData.restart?.();
 
@@ -2465,7 +2501,13 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
 
   const onResize = () => {
     markActivity();
+    const nextTier = pickTier().tier;
+    if (nextTier !== quality.tier) {
+      setQualityTier(nextTier);
+      return;
+    }
     layout();
+    stats.pixelRatio = renderer.getPixelRatio();
     renderer.render(scene, camera);
     start();
   };
@@ -2523,6 +2565,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
       if (disposed) return;
       disposed = true;
       stop();
+      visualObserver?.disconnect();
       if (finePointer) {
         window.removeEventListener("pointermove", onPointerMove);
         window.removeEventListener("pointerdown", onHeroPointerDown);

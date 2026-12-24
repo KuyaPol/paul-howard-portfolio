@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "portfolio-public-journal-v1",
+  "visibility": "public",
+  "asOf": "2026-12-23",
+  "note": "23 stable public-safe records. Dates come from dated checkpoints or record/artifact dates, not invented implementation dates. Gaps remain gaps.",
+  "gapNotes": [
+    "No 2024 project records were located. Gaps in the timeline mean records were not found, not that no work happened.",
+    "The 2021 profile README is the earliest GitHub activity found here; it may not be the first programming work.",
+    "Voice to Text Studio's original creation date is unknown. File timestamps are not treated as project dates.",
+    "Some work may exist only in local or uncommitted files and is not shown here."
+  ],
+  "records": [
+    {
+      "id": "evt-e31320788db3a2",
+      "date": "2021-09-22",
+      "weekday": "Wednesday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "GitHub profile history",
+      "title": "Create README.md",
+      "work": "GitHub profile README creation or username update. Recorded changes: Create README.md.",
+      "outcome": "Profile record only; not an application release.",
+      "status": "Git history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/Cr1ngey/commit/42a65211c86ba987a1a80763c81af0815528fb6a"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-bb431d797415b0",
+      "date": "2022-12-02",
+      "weekday": "Friday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Scoreboard",
+      "title": "Scoreboard prototype upload",
+      "work": "Sports scoreboard web prototype: repository creation, file uploads and README edits. Recorded changes: Initial commit; Add files via upload; Update README.md.",
+      "outcome": "README describes a multi-sport prototype with basketball entry and sport switching; incomplete, no runtime rerun.",
+      "status": "Git history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/Scoreboard/commit/eb5372e1f33dfe9fbfa2b45cf2af13f5f53c6d1f",
+        "https://github.com/KuyaPol/Scoreboard/commit/398e9d01be26a38b768a02c2f55a0424959b1bbd",
+        "https://github.com/KuyaPol/Scoreboard/commit/9b4cb8c55ccbf54175dbc0a2737042222ceaeb2f"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-f1a221eb05271c",
+      "date": "2023-04-17",
+      "weekday": "Monday",
+      "dateBasis": "Drive file creation/upload in Philippine time; not development start or completion date",
+      "project": "Grade 12 Homeroom System",
+      "title": "School project archive preserved",
+      "work": "Archived school homeroom web project. ZIP inventory contains HTML, CSS, JavaScript, PHP and SQL; source includes database read/write/delete operations and attendance, announcement, chat and homeroom interface files.",
+      "outcome": "Drive upload date confirmed. ZIP metadata shows April 5-15, 2023 internal file timestamps; 36 entries, integrity check passed, downloaded bytes match Drive MD5. Static source inspection only: runtime features, completion, deployment, project team and specific component contributions remain unverified. Paul reports serving as Lead Developer.",
+      "status": "Archived school project / lead role reported",
+      "evidence": "verified",
+      "source": [
+        "Private school archive; public evidence pending"
+      ],
+      "evidenceScope": "Verified artifact existence, metadata, ZIP integrity and static source structure only. No PHP or SQL executed. Do not publish archive or database contents.",
+      "role": "Lead Developer",
+      "roleEvidence": "Owner-reported"
+    },
+    {
+      "id": "evt-5281f00906fdb7",
+      "date": "2025-06-30",
+      "weekday": "Monday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "SojiBot",
+      "title": "SojiBot beta repository",
+      "work": "Discord bot repository creation, file uploads and README update. Recorded changes: Initial commit; Add files via upload; Update README.md; Add files via upload; Add files via upload.",
+      "outcome": "README describes local beta for inactivity monitoring and role management; public production operation unverified.",
+      "status": "Git history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/SojiBot/commit/3ec72ac9dcb5a4a0c0714426acb52fbef0e57f72",
+        "https://github.com/KuyaPol/SojiBot/commit/082705b68adbad5413462ede646f1e48fd944656",
+        "https://github.com/KuyaPol/SojiBot/commit/7d368c19bcf521ab7df624dcd014a1b20b13c636",
+        "https://github.com/KuyaPol/SojiBot/commit/927afc0b95d91f6e7011479ea26bccec8499efa5",
+        "https://github.com/KuyaPol/SojiBot/commit/8bd7fba0eb1ae61a815b857a350430b6a409f4c6"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-4ee06d43196a43",
+      "date": "2026-03-08",
+      "weekday": "Sunday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "TradingView Journal Analysis",
+      "title": "Trading journal source upload",
+      "work": "Repository initialized and files uploaded. Recorded changes: Initial commit; Add files via upload.",
+      "outcome": "Repository name and commit activity verified; application functionality and completion not established.",
+      "status": "Git history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/b2dee1acec96d430c9a31ede22f5d88a33999859",
+        "https://github.com/KuyaPol/TradingView-Trading-Journal-Analysis/commit/646861be2be878c7520b9fef7afec765c559021e"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-e8e1595bf43fe6",
+      "date": "2026-03-31",
+      "weekday": "Tuesday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Trading Journal Web 2.0",
+      "title": "Trading journal 2.0 initial commit",
+      "work": "Initial repository commit; README describes another compact, modern trading journal website. Recorded changes: Initial commit.",
+      "outcome": "Project intent documented; finished product or deployment not established.",
+      "status": "Git history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/TradingJournalWeb2.0/commit/67d539019370b85df621205e18603bd910caefd8"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-a654936d84315e",
+      "date": "2026-09-26",
+      "weekday": "Saturday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "PC Tracker",
+      "title": "Initial Windows widget",
+      "work": "Public Python widget source includes uptime, browser tab counting, configurable desktop UI and interaction toggle.",
+      "outcome": "Commit and source diff verified; original Windows runtime not rerun.",
+      "status": "Source commit verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/PC-Tracker-Widget/commit/c10e3364a632044557529fb06c655bb5f168085b"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-040dda90fbd74b",
+      "date": "2026-11-13",
+      "weekday": "Friday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Live Voice to Text",
+      "title": "Voice-to-text portfolio listing",
+      "work": "Initial portfolio lists a Python script concept. Later committed source notes document static/decorative presentation.",
+      "outcome": "Listing date verified; actual transcription code, engine, recording or microphone integration not present in inspected portfolio. A separate local Voice to Text Studio source tree was found on 2026-12-23; user confirmed on Dec 23 that this is the same portfolio project.",
+      "status": "Source commit verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/paul-howard-portfolio/commit/12b7874c8be8557c76fa0a87bbf1a9d92f3ffa00"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-3fafa6f0b2c8df",
+      "date": "2026-11-13",
+      "weekday": "Friday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Portfolio",
+      "title": "Initial portfolio website",
+      "work": "Initial static HTML/CSS/JS portfolio with projects, skills, About and contact sections.",
+      "outcome": "Initial public commit verified; no deployment workflow found for this commit.",
+      "status": "Source commit verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/paul-howard-portfolio/commit/12b7874c8be8557c76fa0a87bbf1a9d92f3ffa00"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-8d7c9ea53c76ae",
+      "date": "2026-11-20",
+      "weekday": "Friday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Browser Tracker",
+      "title": "Browser extension source",
+      "work": "Committed Manifest V3 extension. Current repository documents local tab/activity aggregate tracking and an opt-in dashboard bridge.",
+      "outcome": "Source existence verified. Current docs identify version 0.2.0; store release and independent installation not established.",
+      "status": "Source commit verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/paul-howard-portfolio/commit/8d23b2fbaefdc24a6f01146dad895ce6cb099159"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-50ba7aced3421c",
+      "date": "2026-11-22",
+      "weekday": "Sunday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Interactive Experiments",
+      "title": "Interaction laboratory deep dive",
+      "work": "Published documentation for shared Three.js scenes, network interaction and Canvas 2D probes; generative studies and interaction sketches use local visual prototypes.",
+      "outcome": "Portfolio studies documented; no standalone product or component library release established.",
+      "status": "Source commit verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/paul-howard-portfolio/commit/554b710ccd7c39a51cb9993c9a7381b3ac2e9cb3"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-5ee1abc2c1fcdb",
+      "date": "2026-11-22",
+      "weekday": "Sunday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Beyond the Portfolio",
+      "title": "Concept studies and local tools",
+      "work": "Published local-tool notes and related prototype studies for illustrative finance, inventory and PC-health dashboards with labelled sample data and interaction patterns.",
+      "outcome": "Concept notes verified; no independent finance, inventory or PC monitoring service claimed.",
+      "status": "Source commit verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/paul-howard-portfolio/commit/554b710ccd7c39a51cb9993c9a7381b3ac2e9cb3"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-d0b98e9e2551f1",
+      "date": "2026-11-24",
+      "weekday": "Tuesday",
+      "dateBasis": "Local Git author date (Philippine time)",
+      "project": "Café Common Ground",
+      "title": "Phase 2.5 and Blender preparation",
+      "work": "Local Git checkpoints: Phase 2.5 baseline before Blender asset production; Prepare Phase 3 Blender asset production workspace.",
+      "outcome": "Local commit existence and messages verified. Historical validation language belongs to the commit report; current ordinary integration and production deployment are not established.",
+      "status": "Local source history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-243057725ab2b6",
+      "date": "2026-11-25",
+      "weekday": "Wednesday",
+      "dateBasis": "Local Git author date (Philippine time)",
+      "project": "Café Common Ground",
+      "title": "Beverage models and viewer prototypes",
+      "work": "Local Git checkpoints: Phase 3 baseline - six validated beverage models and Blender pipeline; WIP - Codex realism revisions and interactive viewer prototype; Preserve experimental 3D viewer improvements before static menu phase.",
+      "outcome": "Local commit existence and messages verified. Historical validation language belongs to the commit report; current ordinary integration and production deployment are not established.",
+      "status": "Local source history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-59e7353c4edae2",
+      "date": "2026-11-29",
+      "weekday": "Sunday",
+      "dateBasis": "Dated development record",
+      "project": "SEREIN",
+      "title": "Supervised offline execution controls",
+      "work": "Added simulated permission review, approval, execution, monitoring and cancellation UI.",
+      "outcome": "S5C-A report: 44 targeted tests, 411 full suite tests and 26/26 native UI checks; no live execution authorized.",
+      "status": "Owner review pending",
+      "evidence": "reported",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Dated record; historical results not independently rerun."
+    },
+    {
+      "id": "evt-b0051bb5dd1a47",
+      "date": "2026-11-29",
+      "weekday": "Sunday",
+      "dateBasis": "Dated project checkpoint",
+      "project": "LIGHTS ON",
+      "title": "Cinematic title integration",
+      "work": "Refined title lighting, shadows and final camera fit; corrected title framing after resizing during the intro.",
+      "outcome": "Harness reports equivalent final states across completion modes and five sizes; final owner visual acceptance pending.",
+      "status": "Candidate / review pending",
+      "evidence": "documented",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Source document or artifact records the claim; runtime outcome not independently rerun."
+    },
+    {
+      "id": "evt-ba855aafd190b6",
+      "date": "2026-12-01",
+      "weekday": "Tuesday",
+      "dateBasis": "Local Git author date (Philippine time)",
+      "project": "PC Tracker",
+      "title": "Local v0.1.2 recovery commit",
+      "work": "Local Git repository preserves the P0 foundation checkpoint.",
+      "outcome": "Exact local commit verified; the audit still reports incomplete P0 validation and no release readiness.",
+      "status": "Local source history verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-751ded6bae28c6",
+      "date": "2026-12-04",
+      "weekday": "Friday",
+      "dateBasis": "Dated development record",
+      "project": "AMBIENT",
+      "title": "Private showcase and motion refinement",
+      "work": "Refined private dashboard showcase and motion, including animated and static modes.",
+      "outcome": "Devlog reports six viewport checks with no horizontal overflow or console errors; private prototype, not deployment.",
+      "status": "Archived design study",
+      "evidence": "reported",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Dated record; historical results not independently rerun."
+    },
+    {
+      "id": "evt-acaaeb6aea2522",
+      "date": "2026-12-10",
+      "weekday": "Thursday",
+      "dateBasis": "Dated development record",
+      "project": "Café Common Ground",
+      "title": "Authentication visual acceptance",
+      "work": "Completed Phase 1.1 visual corrections and local verification; owner approved limited visual scope.",
+      "outcome": "Reports 15/15 HTTPS browser and 17/17 API tests; an intermittent counter timeout passed on rerun. Security review and production auth not approved.",
+      "status": "Limited owner acceptance",
+      "evidence": "reported",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Dated record; historical results not independently rerun."
+    },
+    {
+      "id": "evt-7ad1cfef803f93",
+      "date": "2026-12-16",
+      "weekday": "Wednesday",
+      "dateBasis": "Git commit date in Philippine time (UTC+08)",
+      "project": "Portfolio",
+      "title": "Portfolio deployment",
+      "work": "Fixed project preview compositing and added project-specific accents.",
+      "outcome": "GitHub commit and successful Pages workflow confirmed. Obsidian devlog records historical deployment checks; 179 assertions reported, not rerun in this audit.",
+      "status": "Commit + Pages workflow verified",
+      "evidence": "git-confirmed",
+      "source": [
+        "https://github.com/KuyaPol/paul-howard-portfolio/commit/e7252ca82d3f6d9a2be2a3213147ce2c6bae114d",
+        "https://github.com/KuyaPol/paul-howard-portfolio/actions/runs/49750332441"
+      ],
+      "evidenceScope": "Commit existence, related documented source or CI workflow only; not a fresh runtime result."
+    },
+    {
+      "id": "evt-926713b3078640",
+      "date": "2026-12-22",
+      "weekday": "Tuesday",
+      "dateBasis": "Dated project checkpoint",
+      "project": "Café Common Ground",
+      "title": "Showcase scope and local build",
+      "work": "Restricted scope to existing ordinary Customer and Management portals; restored preview ordering flow and reported authentication checks.",
+      "outcome": "113/113 focused tests reported; final ordering submission, live payments, wallet, live email and schema changes remain locked. No verified deployment.",
+      "status": "Showcase pending",
+      "evidence": "reported",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Historical reported work or test result; not independently rerun."
+    },
+    {
+      "id": "evt-371d746e2447fd",
+      "date": "2026-12-23",
+      "weekday": "Wednesday",
+      "dateBasis": "Dated project checkpoint",
+      "project": "Portfolio",
+      "title": "Interactive timeline prototype",
+      "work": "Created the single-file Lastseen-style dial as a separate prototype for adapting into the portfolio.",
+      "outcome": "Syntax passed; visual test used a local Three.js version because CDN was inaccessible. Exact r128 CDN render unverified.",
+      "status": "Prototype",
+      "evidence": "documented",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Source document or artifact records the claim; runtime outcome not independently rerun."
+    },
+    {
+      "id": "evt-8d5cb3548862c7",
+      "date": "2026-12-23",
+      "weekday": "Wednesday",
+      "dateBasis": "Record / artifact date",
+      "project": "SEREIN Office",
+      "title": "Agent office prototypes",
+      "work": "Produced v0.1 and v0.2 visual office prototypes; requested better walking, intentional task handoffs and Codex-to-ARENA verification flow.",
+      "outcome": "Two ZIP artifacts recorded. Real orchestration and verified agent execution are not established by the prototype records.",
+      "status": "Prototype / iteration",
+      "evidence": "documented",
+      "source": [
+        "Private project record; public evidence pending"
+      ],
+      "evidenceScope": "Source document or artifact records the claim; runtime outcome not independently rerun."
+    }
+  ]
+}
