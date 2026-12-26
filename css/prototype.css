@@ -403,6 +403,11 @@ summary {
 .has-webgl .scene-fallback { opacity: 0.38; }
 .no-webgl .scene-canvas { display: none; }
 
+/* Homepage sections below the hero use a quiet, static dark background. */
+.home-plain-scene .scene-canvas,
+.home-plain-scene .scene-fallback > span { display: none; }
+.home-plain-scene .scene-fallback { opacity: 1; }
+
 .project-orbs { position: fixed; inset: 0; z-index: 8; pointer-events: none; }
 @media (max-width: 760px) {
   .project-orbs { z-index: 3; }

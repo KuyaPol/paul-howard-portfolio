@@ -2004,7 +2004,9 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     ? window.matchMedia("(pointer: fine)").matches
     : true;
 
+  const homePage = !document.body.classList.contains("lab-page");
   const getGroup = (name) => {
+    if (homePage && name !== "hero") return groups.plain || createGroup("plain");
     if (groups[name]) return groups[name];
     (builders[name] || buildHero)();
     return groups[name];
@@ -2170,7 +2172,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
   stats.profile = profileState;
   window.__prototypeSceneStats = stats;
 
-  const canRun = () => tierActive && enabled && visible && visualInViewport && !overlayActive && !tourActive && !reducedMotion && !disposed;
+  const canRun = () => (!homePage || currentGroup === groups.hero) && tierActive && enabled && visible && visualInViewport && !overlayActive && !tourActive && !reducedMotion && !disposed;
   const markActivity = () => { lastActivity = performance.now(); };
   const pointerSettled = () =>
     Math.abs(pointer.targetX - pointer.x) < 0.002 &&
@@ -2222,7 +2224,8 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
 
   const frame = (time) => {
     if (!running) return;
-    if (time - lastRender < quality.frameMs) {
+    const frameInterval = homePage ? 31 : quality.frameMs;
+    if (time - lastRender < frameInterval) {
       frameId = requestAnimationFrame(frame);
       return;
     }
@@ -2250,6 +2253,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
       frameId = requestAnimationFrame(frame);
     } else {
       running = false;
+      stats.running = false;
     }
   };
 
@@ -2284,7 +2288,7 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
 
   const setVisual = (name) => {
     const next = getGroup(name);
-    if (next === currentGroup) return;
+    if (next === currentGroup && !homePage) return;
 
     activeVisualElement = findVisualElement(name);
     visualInViewport = isInViewport(activeVisualElement);
@@ -2304,6 +2308,25 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
         hero.hoverEase = 0;
         hero.clearFocus?.();
       }
+    }
+
+    if (homePage) {
+      stop();
+      transition = null;
+      Object.values(groups).forEach((group) => {
+        group.visible = group === next;
+        group.position.z = 0;
+        group.scale.setScalar(1);
+        setGroupOpacity(group, group === next ? 1 : 0);
+      });
+      currentGroup = next;
+      if (next === groups.hero) {
+        stats.hero = next.userData.hero;
+        layout();
+        markActivity();
+        start();
+      }
+      return;
     }
 
     const networkGroup = groups.network;
@@ -2508,8 +2531,10 @@ export function createSceneBackground({ canvas, reducedMotion = false }) {
     }
     layout();
     stats.pixelRatio = renderer.getPixelRatio();
-    renderer.render(scene, camera);
-    start();
+    if (canRun()) {
+      renderer.render(scene, camera);
+      start();
+    }
   };
 
   const onContextLost = (event) => {

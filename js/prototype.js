@@ -275,6 +275,7 @@
       });
 
       const visual = currentVisual();
+      document.documentElement.classList.toggle("home-plain-scene", !document.body.classList.contains("lab-page") && visual !== "hero");
       fallbackLayers.forEach((layer) => {
         layer.classList.toggle("is-active", layer.dataset.fallback === visual);
       });
@@ -672,7 +673,13 @@
       return;
     }
 
-    import("./prototype-scene.js?v=6")
+    let loading = false;
+    const homePage = !document.body.classList.contains("lab-page");
+    const load = () => {
+      if (loading || background) return;
+      if (homePage && document.documentElement.classList.contains("home-plain-scene")) return;
+      loading = true;
+      import("./prototype-scene.js?v=7")
       .then(({ createSceneBackground }) => {
         background = createSceneBackground({ canvas, reducedMotion: false });
         document.documentElement.classList.add(background ? "has-webgl" : "no-webgl");
@@ -682,6 +689,9 @@
       })
       .catch(() => {
         document.documentElement.classList.add("no-webgl");
-      });
+      }).finally(() => { loading = false; });
+    };
+    if (homePage) window.addEventListener("prototype:scene", load);
+    load();
   }
 })();
